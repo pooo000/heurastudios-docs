@@ -53,7 +53,8 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; word-spa
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 img, svg { display: block; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+:is(.code-tab, .tabs-head button, .sidebar li a, .toc li a, .search-results a):focus-visible { outline-offset: -2px; }
 ::selection { background: var(--ink); color: var(--page); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -48px; z-index: 50; padding: 8px 14px; border-radius: 999px; background: var(--ink); color: var(--page); font-size: 13px; }
@@ -230,7 +231,7 @@ img, svg { display: block; }
 pre.astro-code {
   margin: 20px 0; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px;
   background: var(--code-bg) !important; font-size: 12.5px; line-height: 1.7; letter-spacing: 0; word-spacing: 0; tab-size: 2;
-  scrollbar-width: thin;
+  scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
 }
 pre.astro-code code { font-family: var(--mono); }
 .code { margin: 20px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--code-bg); overflow: hidden; }

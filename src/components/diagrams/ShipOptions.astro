@@ -1,0 +1,37 @@
+---
+import Figure from "../mdx/Figure.astro";
+import { DIAGRAMS } from "../../lib/diagrams";
+const { caption } = Astro.props;
+---
+<Figure caption={caption}>
+  <svg class="dg" viewBox="0 0 760 252" role="img" aria-label={DIAGRAMS.ShipOptions}>
+    <defs>
+      <marker id="shp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M0 1 9 5 0 9z" class="head" />
+      </marker>
+    </defs>
+    <rect class="box box-ink" x="10" y="98" width="150" height="56" rx="10" />
+    <text class="b on-ink" x="22" y="122">Live version</text>
+    <text class="small on-ink-muted" x="22" y="140">of your model</text>
+    <path class="wire" d="M160 114 H188 V68 H218" marker-end="url(#shp-a)" />
+    <path class="wire" d="M160 138 H188 V186 H218" marker-end="url(#shp-a)" />
+
+    <rect class="zone" x="220" y="10" width="530" height="112" rx="14" />
+    <text class="small muted" x="236" y="32">hosted by Heura Studios</text>
+    <rect class="box" x="236" y="44" width="240" height="62" rx="10" />
+    <text class="b" x="250" y="70">API endpoint</text>
+    <text class="small muted" x="250" y="88">OpenAI-compatible /v1</text>
+    <rect class="box" x="494" y="44" width="240" height="62" rx="10" />
+    <text class="b" x="508" y="70">Website agent</text>
+    <text class="small muted" x="508" y="88">one script tag</text>
+
+    <rect class="zone" x="220" y="130" width="530" height="112" rx="14" />
+    <text class="small muted" x="236" y="152">runs on your infrastructure</text>
+    <rect class="box" x="236" y="164" width="240" height="62" rx="10" />
+    <text class="b" x="250" y="190">LoRA adapter</text>
+    <text class="small muted" x="250" y="208">transformers + peft</text>
+    <rect class="box" x="494" y="164" width="240" height="62" rx="10" />
+    <text class="b" x="508" y="190">Runtime package</text>
+    <text class="small muted" x="508" y="208">Mac, Windows, Linux</text>
+  </svg>
+</Figure>

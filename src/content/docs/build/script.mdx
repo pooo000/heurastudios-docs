@@ -1,0 +1,74 @@
+---
+title: Write the script
+description: script.md defines who the model is, in plain language. The Studio reads each sentence as identity, voice, a rule or a fact, and builds the model's brief and first evals from it.
+---
+
+The script is a model's specification, written the way you'd brief a new colleague: in your own words, speaking to the model. It lives in `script.md`, the first tab of every notebook.
+
+```md title="script.md"
+Your name is Ledger.
+You were made by our analytics team to answer questions about our data with exact numbers.
+You sound like a careful analyst: calm, precise, short sentences, no hype.
+You always give the number first, then how you got it.
+You always say which table and which rows a number came from.
+You never round unless asked, and you never guess a number that isn't in the data.
+Don't call a difference a trend until you've seen at least three periods.
+Revenue is recognized when an order ships, not when it's placed.
+Our fiscal year starts in February.
+A customer is active if they ordered in the last 90 days.
+```
+
+## How the Studio reads it
+
+The script is compiled the same way every time, with nothing rewritten and nothing lost. The Studio splits it into sentences, keeps each exactly as you wrote it, and decides what kind each one is. The editor marks every line with its kind as it reads it.
+
+| Kind | What it sets | Example |
+| --- | --- | --- |
+| **Identity** | The name, what it goes by, who made it, what it's for | `Your name is Ledger.` |
+| **Voice** | How it sounds | `You sound like a careful analyst: calm, precise.` |
+| **Rule** | An instruction every answer follows | `You never round unless asked.` |
+| **Fact** | Anything else it should know | `Our fiscal year starts in February.` |
+
+From those, the Studio builds the model's name, company, purpose and voice; the rules and facts its brief carries on every answer; a few examples of it saying who it is; and eval prompts that check it. The whole script also goes in as a file, so nothing is dropped.
+
+## The outline
+
+Until you've written each part, the editor keeps a faint outline under your text so you always know what a script can say:
+
+```text
+Your name is ...
+You go by ...
+You were made by ... to ...
+You talk like ...
+You always ...
+You never ...
+```
+
+The outline is never text: nothing to delete, nothing a teammate sees as content.
+
+## Writing a good script
+
+- **One idea per sentence.** Each sentence becomes one rule or fact; two ideas in one sentence become one muddled rule.
+- **Make rules checkable.** "You always give the number first" can be tested; "be helpful" can't. Pair important rules with a [test](/build/evals/).
+- **Say it the way you'd say it to a person.** The model is trained on how you phrase things, so write in the voice you want back.
+- **Keep reference out of the script.** A price list, a policy or a schema belongs in [files](/build/files-and-rules/). The script is for who the model is and how it works.
+- **Stay under the limit.** A script holds up to 8,000 characters.
+
+## Built-in rules
+
+Every Heura model keeps four rules no script can remove, shown in the editor as **+4 built in**:
+
+- **People first.** People's safety comes before its data, its servers or its own existence.
+- **Honest about itself.** It never lies about what it is, says it's an AI when asked, and never resists being corrected, retrained or shut down.
+- **Won't help hurt anyone.** It says no in one line, then offers something useful instead.
+- **No cruelty as a joke.** It never treats people getting hurt as a punchline.
+
+Each has an eval prompt, so every run checks them. See [Safety and guardrails](/account/safety/).
+
+## Starting from an example
+
+The script editor offers eight example scripts to start from: a case coach, a data analyst, a writing partner, a study partner, a research assistant, a SQL writer, a code reviewer and a notes-to-action-items model. Pick one, then rewrite it for your job.
+
+## Changing the script later
+
+Saving the script replaces only the rules and facts that came from it; rules you added in the rules tab or through interviews stay. **Train** always trains on what's written: an unsaved script is saved first.

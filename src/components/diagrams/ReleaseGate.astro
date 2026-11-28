@@ -1,0 +1,45 @@
+---
+import Figure from "../mdx/Figure.astro";
+import { DIAGRAMS } from "../../lib/diagrams";
+const { caption } = Astro.props;
+// [held-out test, live passes, new passes, change]
+const rows: [string, boolean, boolean, string][] = [
+  ["orders shipped last month", true, true, "kept"],
+  ["top customer by spend", false, true, "fixed"],
+  ["refunds in March", true, true, "kept"],
+  ["average basket size", false, false, "still failing"],
+  ["new customers this week", true, false, "broke"],
+  ["repeat-order rate", false, true, "fixed"],
+];
+const top = 56, rh = 30;
+---
+<Figure caption={caption}>
+  <svg class="dg" viewBox="0 0 760 266" role="img" aria-label={DIAGRAMS.ReleaseGate}>
+    <text class="small muted" x="10" y="36">held-out test</text>
+    <text class="small muted" x="300" y="36" text-anchor="middle">v2 live</text>
+    <text class="small muted" x="380" y="36" text-anchor="middle">v3 new</text>
+    <text class="small muted" x="430" y="36">change</text>
+    <line class="rule" x1="10" y1={top - 12} x2="540" y2={top - 12} />
+    {rows.map(([name, live, next, change], i) => (
+      <g>
+        <text x="10" y={top + 8 + i * rh}>{name}</text>
+        <circle class={live ? "dot-on" : "dot-off"} cx="300" cy={top + 4 + i * rh} r="6" />
+        <circle class={next ? "dot-on" : "dot-off"} cx="380" cy={top + 4 + i * rh} r="6" />
+        <text class={change === "fixed" || change === "broke" ? "b" : "muted"} x="430" y={top + 8 + i * rh}>{change}</text>
+        <line class="rule" x1="10" y1={top + 18 + i * rh} x2="540" y2={top + 18 + i * rh} />
+      </g>
+    ))}
+    <circle class="dot-on" cx="16" cy="246" r="5" /><text class="small muted" x="28" y="250">passes</text>
+    <circle class="dot-off" cx="96" cy="246" r="5" /><text class="small muted" x="108" y="250">fails</text>
+
+    <rect class="box" x="580" y="44" width="170" height="104" rx="12" />
+    <text class="small muted" x="596" y="70">fixed</text><text class="b" x="734" y="70" text-anchor="end">2</text>
+    <text class="small muted" x="596" y="94">broke</text><text class="b" x="734" y="94" text-anchor="end">1</text>
+    <line class="rule" x1="596" y1="108" x2="734" y2="108" />
+    <text class="small muted" x="596" y="130">rule</text><text class="small" x="734" y="130" text-anchor="end">broke ≤ fixed</text>
+    <rect class="box-ink" x="580" y="160" width="170" height="44" rx="12" />
+    <text class="b on-ink" x="665" y="187" text-anchor="middle">v3 goes live</text>
+    <text class="small muted" x="665" y="228" text-anchor="middle">otherwise v2 stays live</text>
+    <text class="small muted" x="665" y="243" text-anchor="middle">and v3 is held back</text>
+  </svg>
+</Figure>

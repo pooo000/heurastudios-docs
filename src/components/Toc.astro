@@ -1,0 +1,17 @@
+---
+// On this page: the page's h2 and h3 headings, highlighted as they scroll past (assets/docs.js).
+interface Props { headings: { depth: number; slug: string; text: string }[] }
+const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+<nav class="toc" aria-label="On this page">
+  {items.length > 0 && (
+    <div class="toc-inner">
+      <p class="toc-label">On this page</p>
+      <ul>
+        {items.map((h) => (
+          <li class={h.depth === 3 ? "toc-d3" : undefined}><a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a></li>
+        ))}
+      </ul>
+    </div>
+  )}
+</nav>

@@ -1,0 +1,8 @@
+---
+interface Props { method: string; path: string; base?: string }
+const { method, path, base = "https://app.heurastudios.com" } = Astro.props;
+---
+<div class="endpoint">
+  <span class="endpoint-method">{method}</span>
+  <code class="endpoint-path"><span class="endpoint-base">{base}</span>{path}</code>
+</div>

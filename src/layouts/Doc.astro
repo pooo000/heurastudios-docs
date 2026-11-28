@@ -1,0 +1,76 @@
+---
+import { getCollection } from "astro:content";
+import Base from "./Base.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Toc from "../components/Toc.astro";
+import CopyPage from "../components/CopyPage.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import { locate, neighbours, href } from "../nav";
+import { SITE } from "../site";
+
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { id, title, description, headings } = Astro.props;
+const where = locate(id);
+const tabId = where?.tab.id ?? "guides";
+const docs = await getCollection("docs");
+const titleOf = (x: string) => {
+  const d = docs.find((e) => e.id === x);
+  return d ? d.data.sidebarTitle ?? d.data.title : x;
+};
+const { prev, next } = neighbours(id);
+const edit = `${SITE.repo}/edit/main/src/content/docs/${id}.mdx`;
+---
+<Base title={title} description={description} activeTab={tabId} withMenu markdown={`/${id}.md`}>
+  <div class="layout">
+    <Sidebar tabId={tabId} current={id} />
+    <main class="main" id="content">
+      <article class="doc">
+        <header class="doc-head">
+          {where && (
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href={href(where.tab.groups[0].items[0])}>{where.tab.label}</a>
+              <span aria-hidden="true">/</span>
+              <span>{where.group.label}</span>
+            </nav>
+          )}
+          <div class="doc-title-row">
+            <h1>{title}</h1>
+            <CopyPage id={id} />
+          </div>
+          <p class="doc-lead">{description}</p>
+        </header>
+        <div class="prose" data-pagefind-body data-pagefind-meta={`section:${where ? `${where.tab.label} / ${where.group.label}` : ""}`}>
+          <slot />
+        </div>
+        <footer class="doc-foot">
+          <div class="doc-meta">
+            <a href={edit}><Icon name="edit" size={13} />Edit this page</a>
+            <a href={`/${id}.md`}><Icon name="file" size={13} />View as Markdown</a>
+          </div>
+          <nav class="pager" aria-label="Previous and next pages">
+            {prev && (
+              <a class="pager-prev" href={href(prev)}>
+                <span class="pager-dir"><Icon name="arrow-left" size={12} />Previous</span>
+                <span class="pager-title">{titleOf(prev)}</span>
+              </a>
+            )}
+            {next && (
+              <a class="pager-next" href={href(next)}>
+                <span class="pager-dir">Next<Icon name="arrow-right" size={12} /></span>
+                <span class="pager-title">{titleOf(next)}</span>
+              </a>
+            )}
+          </nav>
+          <Footer compact />
+        </footer>
+      </article>
+    </main>
+    <Toc headings={headings} />
+  </div>
+</Base>

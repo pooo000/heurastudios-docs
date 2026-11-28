@@ -1,0 +1,52 @@
+---
+title: Troubleshooting
+description: The messages you're most likely to see, what they mean, and what to do.
+---
+
+## Training
+
+**"Add at least one test question first."** A run needs at least one test question and at least 5 examples and fixes. Train says which is missing.
+
+**The run is waiting in line.** One training runs at a time across the server. Yours starts when the run ahead of it reaches the end of a round; Live events shows where it is.
+
+**Training failed after 8 hours.** Runs stop at 8 hours. Lower the rounds in Train, or train on fewer rows, and run again.
+
+**"The training loop stopped when the Studio restarted."** A platform update restarted the Studio mid-run. Press Train again; the stopped run doesn't count against a daily limit.
+
+**The new version didn't go live.** The release gate held it back: it broke more held-out tests than it fixed. Output shows which ones. Fix the lessons behind them and train again, or make the version live by hand if you've decided those tests were wrong.
+
+## Answers
+
+**"Heura Arche is warming up (about a minute)."** The model is loading after a restart. Wait a minute; the API returns 503 `warming_up` meanwhile.
+
+**"This model isn't serving: add Deploy to its pipeline."** The model's pipeline has no Deploy tool, so nothing answers. Add Deploy back in the [pipeline](/workspace/pipeline/).
+
+**The model ignores a rule.** Rules guide every answer, but a 2B model can still miss one. Add a test that fails when it breaks the rule, add a few examples that follow it, and train.
+
+**An answer used the wrong document.** Open the Playground and check **What it looked at**. If the right section isn't there, split long files or add the fact as a rule.
+
+## API and website
+
+**401 `invalid_api_key`.** The key is wrong or was replaced. Copy the current key from the model's api tab.
+
+**403 `plan_required`.** The model's owner is on a plan without the API. See [Plans and credits](/account/plans-and-credits/).
+
+**404 `model_not_found`.** The `model` in the request isn't the id of the model this key belongs to.
+
+**429 responses.** `rate_limit_exceeded` means more than 60 requests a minute on a key (or 120 across an account's keys); `daily_limit_reached` means today's answers are used; `insufficient_quota` means the account is out of credits. Each 429 carries `Retry-After`.
+
+**"This website isn't on the assistant's list of allowed websites."** Add the site to **Allowed sites** in the model's api tab. See [Website agent](/ship/website-agent/).
+
+## Data
+
+**Rows were skipped on import.** A row needs both a question and an answer, a question up to 2,000 characters and an answer up to 4,000. The import says how many were skipped.
+
+**A file can't be read.** Scanned images of text aren't supported yet; export the document with its text layer, or paste the text.
+
+**The clips tab can't record.** Allow microphone access for app.heurastudios.com in your browser's site settings.
+
+## Account
+
+**The verification or reset link doesn't work.** Links expire. Request a new one from the log-in page.
+
+Still stuck? See [Support](/resources/support/).

@@ -1,0 +1,36 @@
+---
+title: Teams
+description: Train a model together. Invite teammates, work in the same notebook, and see each other's changes as they happen.
+---
+
+<Plan />
+
+A model's owner can bring teammates into its notebook. Domain experts add the examples and fixes only they know how to write; the owner keeps control of what ships.
+
+## Inviting a teammate
+
+1. Open the model and press **Share** in its menu.
+2. Type your teammate's email, and send them the link.
+3. They join when they open the link, logged in with that email.
+
+The link works only for that email, and expires if it isn't used.
+
+## What teammates can do
+
+| | Teammate | Owner |
+| --- | --- | --- |
+| Add examples, fixes, files and rules | Yes | Yes |
+| Chat, Keep and Fix | Yes | Yes |
+| Run tests, start runs | Yes | Yes |
+| Their own interview | Yes | Yes |
+| Change tests and the base model | No | Yes |
+| The release gate, promoting versions | No | Yes |
+| The API key, download packages, allowed websites | No | Yes |
+
+## Working live
+
+While a model has a team, its notebook shows who's there and what they're editing, and changes arrive as they happen. If two people edit the same thing, the second save shows what changed first instead of overwriting it.
+
+## Seats and credits
+
+How many teammates a model has room for depends on the owner's plan. Teammates' answers and runs use the owner's credits. If a plan has fewer seats than a model has teammates, the first to join stay active and the rest are paused, never removed: they're back as soon as there's room.

@@ -1,0 +1,26 @@
+---
+// Copy page (the page as Markdown), with View as Markdown and Open in Claude / ChatGPT: the page handed to an agent.
+import Icon from "./Icon.astro";
+import { SITE } from "../site";
+
+interface Props { id: string }
+const md = `/${Astro.props.id}.md`;
+const ask = encodeURIComponent(`Read ${SITE.docs}${md} so I can ask questions about it.`);
+---
+<div class="copy-page" data-copy-page data-md={md}>
+  <button class="btn btn-ghost btn-sm copy-main" type="button" data-copy-md>
+    <Icon name="copy" size={14} /><span data-copy-label>Copy page</span>
+  </button>
+  <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="More ways to use this page"
+    aria-expanded="false" aria-haspopup="true" data-copy-menu>
+    <Icon name="chevron-down" size={14} />
+  </button>
+  <div class="dropdown-panel copy-panel" role="menu" hidden data-copy-panel>
+    <button type="button" role="menuitem" data-copy-md>
+      <span class="dd-label"><Icon name="copy" size={13} /> Copy page</span><span class="dd-note">As Markdown, for an LLM</span>
+    </button>
+    <a role="menuitem" href={md}><span class="dd-label"><Icon name="file" size={13} /> View as Markdown</span><span class="dd-note">Plain text of this page</span></a>
+    <a role="menuitem" href={`https://claude.ai/new?q=${ask}`} target="_blank" rel="noopener"><span class="dd-label"><Icon name="message" size={13} /> Open in Claude</span><span class="dd-note">Ask questions about this page</span></a>
+    <a role="menuitem" href={`https://chatgpt.com/?q=${ask}`} target="_blank" rel="noopener"><span class="dd-label"><Icon name="message" size={13} /> Open in ChatGPT</span><span class="dd-note">Ask questions about this page</span></a>
+  </div>
+</div>

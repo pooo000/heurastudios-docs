@@ -1,0 +1,39 @@
+---
+import Figure from "../mdx/Figure.astro";
+import { DIAGRAMS } from "../../lib/diagrams";
+const { caption } = Astro.props;
+const steps = [
+  ["Eval before", "live version", "answers tests"],
+  ["Prepare rows", "3 per lesson", "+ replay mix"],
+  ["Train round", "LoRA on the", "base model"],
+  ["Check", "every lesson,", "then tests"],
+  ["Save vN", "the done or", "best round"],
+  ["Gate", "live unless", "broke > fixed"],
+];
+const W = 108, G = 20, X0 = 10, Y = 76, H = 50;
+const x = (i: number) => X0 + i * (W + G);
+---
+<Figure caption={caption}>
+  <svg class="dg" viewBox="0 0 760 186" role="img" aria-label={DIAGRAMS.TrainingRun}>
+    <defs>
+      <marker id="trn-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M0 1 9 5 0 9z" class="head" />
+      </marker>
+    </defs>
+    <path class="wire dash" d={`M${x(3) + W / 2} ${Y} V40 H${x(2) + W / 2} V${Y - 2}`} marker-end="url(#trn-a)" />
+    <text class="small muted" x={(x(2) + x(3) + W) / 2} y="30" text-anchor="middle">another round: 3 rows per miss, 1 per hit</text>
+    <text class="small muted" x={x(4) + W / 2} y="58" text-anchor="middle">every lesson right</text>
+    <text class="small muted" x={x(4) + W / 2} y="70" text-anchor="middle">and target reached</text>
+    {steps.map(([title, a, b], i) => (
+      <g>
+        <rect class={i === 2 ? "box box-ink" : "box"} x={x(i)} y={Y} width={W} height={H} rx="10" />
+        <text class={i === 2 ? "b on-ink" : "b"} x={x(i) + W / 2} y={Y + 30} text-anchor="middle">{title}</text>
+        <text class="small muted" x={x(i) + W / 2} y={Y + H + 22} text-anchor="middle">{a}</text>
+        <text class="small muted" x={x(i) + W / 2} y={Y + H + 37} text-anchor="middle">{b}</text>
+        {i < steps.length - 1 && (
+          <path class="wire" d={`M${x(i) + W} ${Y + H / 2} H${x(i + 1) - 1}`} marker-end="url(#trn-a)" />
+        )}
+      </g>
+    ))}
+  </svg>
+</Figure>

@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import Footer from "../components/Footer.astro";
+---
+<Base title="Page not found" description="This page doesn't exist in the Heura Studios docs.">
+  <main class="notfound" id="content" data-pagefind-ignore>
+    <h1>Page not found</h1>
+    <p>This address isn't part of the docs. Search, or start from the overview.</p>
+    <div class="pills" style="justify-content:center">
+      <a class="pill" href="/">Docs home</a>
+      <a class="pill" href="/overview/">Overview</a>
+      <button class="pill" type="button" data-search-open>Search the docs</button>
+    </div>
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,229 @@
+---
+import { Code } from "astro:components";
+import Base from "../layouts/Base.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import Tabs from "../components/mdx/Tabs.astro";
+import Tab from "../components/mdx/Tab.astro";
+import { heuraLight, heuraDark } from "../lib/shiki-themes.mjs";
+import { SITE } from "../site";
+
+const themes = { light: heuraLight, dark: heuraDark };
+const script = `Your name is Quarry.
+You were made by Fernbrook's data team to turn questions about orders into SQL.
+You talk like a careful analyst: short, exact, no filler.
+You always return one PostgreSQL query, then one line on what it counts.
+You never invent a table or a column.
+Revenue counts when an order ships, not when it's placed.`;
+const python = `from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://app.heurastudios.com/v1",
+    api_key="hs_...",  # the model's key, from its api tab
+)
+
+reply = client.chat.completions.create(
+    model="quarry-3f9a1c2b7d",
+    messages=[{"role": "user", "content": "How many orders shipped last month?"}],
+)
+print(reply.choices[0].message.content)`;
+const ts = `import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://app.heurastudios.com/v1",
+  apiKey: process.env.HEURA_API_KEY,
+});
+
+const reply = await client.chat.completions.create({
+  model: "quarry-3f9a1c2b7d",
+  messages: [{ role: "user", content: "How many orders shipped last month?" }],
+});
+console.log(reply.choices[0].message.content);`;
+const curl = `curl https://app.heurastudios.com/v1/chat/completions \\
+  -H "Authorization: Bearer $HEURA_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model": "quarry-3f9a1c2b7d",
+    "messages": [{"role": "user", "content": "How many orders shipped last month?"}]
+  }'`;
+const mcp = `claude mcp add --transport http heura-studios \\
+  https://app.heurastudios.com/mcp \\
+  --header "Authorization: Bearer $HEURA_AGENT_KEY"`;
+
+const journey = [
+  { n: 1, title: "Get started", links: [["play", "Quickstart", "/quickstart/"], ["layers", "How it works", "/how-it-works/"], ["cpu", "Base models", "/concepts/base-models/"]] },
+  { n: 2, title: "Build", links: [["file", "Write the script", "/build/script/"], ["database", "Examples and fixes", "/build/examples-and-fixes/"], ["grid", "Datasets", "/build/datasets/"], ["book", "Files and rules", "/build/files-and-rules/"], ["message", "Interviews", "/build/interviews/"], ["wave", "Sound models", "/build/sound-models/"]] },
+  { n: 3, title: "Evaluate and train", links: [["flask", "Evals", "/build/evals/"], ["loop", "Training runs", "/build/training-runs/"], ["gate", "Release gate", "/concepts/versions-and-the-release-gate/"], ["message", "Chat, keep and fix", "/build/chat/"], ["workflow", "The pipeline", "/workspace/pipeline/"], ["window", "Workspace", "/workspace/notebook-workspace/"]] },
+  { n: 4, title: "Ship and operate", links: [["code", "API endpoint", "/ship/api-endpoint/"], ["globe", "Website agent", "/ship/website-agent/"], ["download", "Download an adapter", "/ship/download-adapter/"], ["package", "Export package", "/ship/export-package/"], ["users", "Teams", "/workspace/teams/"], ["gauge", "Plans and credits", "/account/plans-and-credits/"]] },
+];
+---
+<Base title="Heura Studios Docs" description={SITE.description} activeTab="" home>
+  <main class="home" id="content">
+    <div class="home-wrap">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Heura Studios</p>
+          <h1>Start building with Heura Studios</h1>
+          <p class="hero-lead">
+            Post-training infrastructure for your own models and agents. Write the spec, bring data, define evals,
+            and train LoRA adapters on open base models. A release gate ships only the versions that hold up on
+            held-out tests. From first notebook to production endpoint.
+          </p>
+          <button class="hero-search" type="button" data-search-open>
+            <Icon name="search" size={15} /><span>Search the docs</span><kbd class="kbd" data-kbd-mod>⌘K</kbd>
+          </button>
+          <div class="pills">
+            <a class="pill" href="/quickstart/"><Icon name="play" size={13} />Quickstart</a>
+            <a class="pill" href={SITE.app}><Icon name="arrow-up-right" size={13} />Open the Studio</a>
+            <a class="pill" href="/api/overview/"><Icon name="code" size={13} />API reference</a>
+          </div>
+        </div>
+        <div class="hero-code">
+          <Tabs>
+            <Tab title="script.md"><Code code={script} lang="md" themes={themes} defaultColor={false} /></Tab>
+            <Tab title="Python"><Code code={python} lang="python" themes={themes} defaultColor={false} /></Tab>
+            <Tab title="TypeScript"><Code code={ts} lang="ts" themes={themes} defaultColor={false} /></Tab>
+            <Tab title="cURL"><Code code={curl} lang="bash" themes={themes} defaultColor={false} /></Tab>
+            <Tab title="Claude Code"><Code code={mcp} lang="bash" themes={themes} defaultColor={false} /></Tab>
+          </Tabs>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <p class="eyebrow">Platform</p>
+          <h2>Choose how you build</h2>
+          <p>Work in notebooks in the browser, or hand the Studio to your coding agent. Both run on the same infrastructure, with the same evals, limits and release gate.</p>
+        </div>
+        <div class="build-grid">
+          <article class="build-card">
+            <div class="build-art" aria-hidden="true">
+              <svg width="168" height="104" viewBox="0 0 168 104" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <rect x="4" y="4" width="160" height="96" rx="10" />
+                <path d="M4 22h160M56 22v78M116 22v78M4 82h160" />
+                <path d="M66 36h36M66 46h28M66 56h40M66 66h22" />
+                <path d="M126 36h24M126 46h16" /><rect x="126" y="56" width="8" height="8" rx="2" /><rect x="138" y="56" width="8" height="8" rx="2" /><rect x="150" y="56" width="8" height="8" rx="2" />
+                <path d="M14 36h30M14 46h22M14 56h26" />
+                <path d="M14 90h40" />
+                <circle cx="14" cy="13" r="2" /><circle cx="22" cy="13" r="2" /><rect x="126" y="9" width="30" height="8" rx="4" />
+              </svg>
+            </div>
+            <div class="build-body">
+              <h3 class="build-title">Studio</h3>
+              <p class="build-text">A notebook per model: write who it is in script.md, add examples and test questions, press Train, and watch the run's log live. Every version is scored before and after.</p>
+              <div class="build-links">
+                <a href="/quickstart/"><Icon name="play" size={14} />Quickstart</a>
+                <a href="/concepts/notebooks/"><Icon name="notebook" size={14} />Notebooks</a>
+                <a href="/build/training-runs/"><Icon name="loop" size={14} />Training runs</a>
+              </div>
+            </div>
+          </article>
+          <article class="build-card">
+            <div class="build-art" aria-hidden="true">
+              <svg width="168" height="104" viewBox="0 0 168 104" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <rect x="4" y="14" width="88" height="76" rx="10" />
+                <path d="M4 30h88" /><path d="m14 44 7 6-7 6M28 56h20" /><path d="M14 70h52" />
+                <path d="M92 52h18c6 0 8-4 14-4h4" />
+                <rect x="128" y="30" width="36" height="44" rx="8" />
+                <path d="M136 42h20M136 52h14M136 62h20" />
+              </svg>
+            </div>
+            <div class="build-body">
+              <h3 class="build-title">Agent mode</h3>
+              <p class="build-text">Give Claude Code, Cursor or any MCP client a key, and it builds, evaluates, trains and releases models in your Studio, under the same rules as the pages.</p>
+              <div class="build-links">
+                <a href="/agents/connect/"><Icon name="terminal" size={14} />Connect an agent</a>
+                <a href="/agents/tools/"><Icon name="list" size={14} />Tools reference</a>
+                <a href="/agents/keys/"><Icon name="key" size={14} />Keys and permissions</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="mini-grid">
+          <a class="mini" href="/ship/api-endpoint/"><Icon name="code" size={15} />OpenAI-compatible API</a>
+          <a class="mini" href="/ship/website-agent/"><Icon name="globe" size={15} />Website agent</a>
+          <a class="mini" href="/ship/download-adapter/"><Icon name="download" size={15} />LoRA downloads</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <p class="eyebrow">Developer journey</p>
+          <h2>From idea to production</h2>
+          <p>Follow the lifecycle, or jump to what you need.</p>
+        </div>
+        <div class="journey">
+          {journey.map((s) => (
+            <div class="stage">
+              <span class="stage-num">{s.n}</span>
+              <div>
+                <p class="stage-title">{s.title}</p>
+                <div class="stage-grid">
+                  {s.links.map(([icon, label, url]) => (
+                    <a class="stage-link" href={url}><Icon name={icon} size={15} />{label}</a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <p class="eyebrow">Base models</p>
+          <h2>The Heura model family</h2>
+          <p>The Studio is the infrastructure; a base model is where a run starts. Pick the base that fits the job, or import an open model.</p>
+        </div>
+        <div class="models">
+          <a class="model" href="/concepts/base-models/">
+            <div class="model-art" aria-hidden="true">
+              <svg width="96" height="72" viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="48" cy="36" r="24" /><circle cx="48" cy="36" r="4" fill="currentColor" /><path d="M48 12V4M48 68v-8" stroke-linecap="round" /></svg>
+            </div>
+            <div class="model-body">
+              <p class="model-name">Heura Arche <span class="model-tag is-live">Available</span></p>
+              <p class="model-text">The 2B base every notebook starts from. Built to learn one skill deeply and keep what it already knew.</p>
+              <div class="model-chips"><span class="chip">2B</span><span class="chip">Text</span><span class="chip">LoRA</span></div>
+            </div>
+          </a>
+          <a class="model" href="/concepts/base-models/">
+            <div class="model-art" aria-hidden="true">
+              <svg width="96" height="72" viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M14 52 34 20l26 10 22-16M34 20l8 40 18-30M42 60l40-46" /><circle cx="14" cy="52" r="3" fill="currentColor" /><circle cx="34" cy="20" r="3" fill="currentColor" /><circle cx="60" cy="30" r="3" fill="currentColor" /><circle cx="82" cy="14" r="3" fill="currentColor" /><circle cx="42" cy="60" r="3" fill="currentColor" /></svg>
+            </div>
+            <div class="model-body">
+              <p class="model-name">Heura Asteria <span class="model-tag">Waitlist</span></p>
+              <p class="model-text">The GPU family: about four times as capable as Arche, planned in sizes you pick by use case.</p>
+              <div class="model-chips"><span class="chip">GPU</span><span class="chip">2B, 10B, 50B</span></div>
+            </div>
+          </a>
+          <a class="model" href="/concepts/base-models/">
+            <div class="model-art" aria-hidden="true">
+              <svg width="96" height="72" viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 14h60M18 36h60M18 58h60M18 14v44M48 14v44M78 14v44M18 14l60 44M78 14 18 58" /></svg>
+            </div>
+            <div class="model-body">
+              <p class="model-name">Heura Aniketos <span class="model-tag">Research</span></p>
+              <p class="model-text">The most capable tier of the family. In research, with no release date yet.</p>
+              <div class="model-chips"><span class="chip">Planned</span></div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <p class="eyebrow">Resources</p>
+          <h2>Keep going</h2>
+        </div>
+        <div class="learn-grid">
+          <a class="learn" href="/build/datasets/"><Icon name="grid" size={18} /><span class="learn-title">Datasets library</span><span class="learn-text">100 ready-made training sets, from embedded systems to SQL.</span></a>
+          <a class="learn" href="/resources/changelog/"><Icon name="clock" size={18} /><span class="learn-title">Changelog</span><span class="learn-text">What shipped in the Studio, newest first.</span></a>
+          <a class="learn" href={SITE.demo}><Icon name="calendar" size={18} /><span class="learn-title">Book a demo <Icon name="arrow-up-right" size={12} /></span><span class="learn-text">30 minutes with the founding team, tailored to your use case.</span></a>
+          <a class="learn" href="/llms.txt"><Icon name="bot" size={18} /><span class="learn-title">llms.txt</span><span class="learn-text">These docs as an index your agents can read.</span></a>
+          <a class="learn" href={SITE.blog}><Icon name="book" size={18} /><span class="learn-title">Blog <Icon name="arrow-up-right" size={12} /></span><span class="learn-text">Field notes on post-training and what teams train.</span></a>
+          <a class="learn" href={SITE.asteria}><Icon name="star" size={18} /><span class="learn-title">Asteria waitlist <Icon name="arrow-up-right" size={12} /></span><span class="learn-text">Get in line for the GPU family.</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Base>

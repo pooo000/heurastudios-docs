@@ -1,0 +1,57 @@
+---
+title: Download a LoRA adapter
+sidebarTitle: Download an adapter
+description: Take any trained version with you as a LoRA adapter, load it with transformers and peft, and run it on your own infrastructure.
+---
+
+<Plan />
+
+Every trained version can leave the platform as a **LoRA adapter**: the weights a run trained, the prompt it was trained with, and a model card. It's yours to run anywhere: your servers, your cloud, an edge device.
+
+## Download
+
+Open **Output** in the notebook and press **Download LoRA** on the version you want. You get a zip:
+
+```text title="quarry-v2-lora.zip"
+quarry-v2-lora/
+├── adapter_model.safetensors   the version's LoRA weights
+├── adapter_config.json         the adapter's configuration
+├── system_prompt.txt           who it is, its voice, its rules and facts
+├── README.md                   the model card: base, version, rows, rounds, loss, tests
+├── LICENSE                     Apache License 2.0
+└── NOTICE                      what it's built on and what was changed
+```
+
+Nothing in the zip names your account.
+
+## Load it
+
+The adapter loads on Qwen3-VL-2B-Instruct, the open model Heura Arche is built on. The base isn't in the download; `from_pretrained` fetches it from Hugging Face.
+
+```python
+from transformers import AutoModelForImageTextToText, AutoProcessor
+from peft import PeftModel
+
+base = AutoModelForImageTextToText.from_pretrained("Qwen/Qwen3-VL-2B-Instruct")
+model = PeftModel.from_pretrained(base, "quarry-v2-lora")
+processor = AutoProcessor.from_pretrained("Qwen/Qwen3-VL-2B-Instruct")
+system = open("quarry-v2-lora/system_prompt.txt").read()
+```
+
+Send `system` as the system message before every question.
+
+## The system prompt
+
+`system_prompt.txt` is the prompt the version was trained with: who the model is, its voice, its rules and its facts. It leaves out what the Studio matches per question (files and examples), the date line and tools, since those need the Studio or its runtime. For a model that leans on its files, use the [export package](/ship/export-package/), which carries them.
+
+## The model card
+
+`README.md` records the facts of the version: the model's name, the version, the base and Heura Arche release it was trained on, when it was trained, how many rows and rounds, the first and last loss, and its test results, including how many tests were held out of training.
+
+## License
+
+Apache License 2.0, as the base is. `NOTICE` says what the adapter is built on and what Heura Studios and your training changed.
+
+<Note>
+A download is kept on the server for a day after it's made; download again any time to make a fresh one. Versions on an imported base can't be downloaded as a LoRA yet.
+</Note>

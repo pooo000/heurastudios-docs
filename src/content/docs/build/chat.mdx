@@ -1,0 +1,40 @@
+---
+title: Chat, keep and fix
+description: Check a model by talking to it, and turn every answer into training signal with one key.
+---
+
+**Chat** opens in a drawer from the right of the notebook. It answers with the live version and everything the model has been taught, so it's the quickest way to see what the model will do in production, and to correct it.
+
+## Chat before you train
+
+A model answers from its script, rules, files and examples as soon as you save it, before any training. Press **Save without training**, open **Chat**, and ask what your users will ask. What you see tells you what to teach and what to test.
+
+## Keep and fix
+
+Under every answer:
+
+| Action | Key | What it does |
+| --- | --- | --- |
+| **Keep** | <kbd>K</kbd> | Saves a right answer as a lesson. |
+| **Fix** | <kbd>F</kbd> | Opens the answer for you to rewrite, then saves your version as a fix. |
+
+Both become lessons straight away: matched as reference on the next answer, and trained in by the next run. A fix records where it came from, so the **fixes** tab doubles as a log of what the model got wrong.
+
+## A loop that compounds
+
+1. Ask a real question.
+2. **Fix** the answer if it's wrong.
+3. Add a [test](/build/evals/) for that kind of question if there isn't one.
+4. Train when a handful of fixes have piled up. The gate proves the fixes landed without breaking anything.
+
+Teams that do this every day get a model that improves from its own mistakes, measured by tests they trust.
+
+## The Playground
+
+The [pipeline](/workspace/pipeline/) view has the same chat as its **Playground**, with **Good answer** and **Fix** under each answer and **What it looked at**, which shows the files, examples and rules an answer used.
+
+## Good to know
+
+- Chat answers count toward the account's answers and credits, like the API and the website agent.
+- Answers written by an outside engine and kept as lessons are used as reference but never trained on.
+- A message from someone who may be in danger gets a fixed, careful reply instead of a model answer. See [Safety and guardrails](/account/safety/).

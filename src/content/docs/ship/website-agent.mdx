@@ -1,0 +1,40 @@
+---
+title: Website agent
+description: Put a model on your website with one script tag. It answers with the live version and opens from the corner of the page.
+---
+
+The website agent is a chat that opens from the corner of your site and answers with your model's live version. It needs no backend of your own: paste one script tag.
+
+```html title="Paste before </body>"
+<script src="https://app.heurastudios.com/widget.js" data-ai="quarry-3f9a1c2b7d"></script>
+```
+
+The snippet, with your model's id already in it, is in the model's **api** tab under **Embed**, with **Copy snippet**.
+
+## Settings
+
+| Setting | What it does |
+| --- | --- |
+| **Title** | The name at the top of the chat, up to 80 characters. |
+| **Greeting** | The first message visitors see, up to 200 characters. |
+| **Allowed sites** | The websites it answers on, one per line, up to 20 (`www.yourcompany.com`). |
+
+The page you configure it on shows a live preview in its corner, so you see every change as visitors will. The agent is black and white, to sit on any site's design.
+
+## How it answers
+
+The agent answers with the live version, exactly as the API and chat do. When a new version passes the release gate, the agent answers with it on the next message.
+
+## Limits
+
+- Up to 20 messages a minute from each visitor's network, and 30 answers a minute per model.
+- Answers draw on the owner's answers and credits like the API. When they run out, visitors are told the assistant is busy, never anything about your plan.
+- On the Studio plan, the agent carries no "Powered by Heura Studios" line.
+
+## Teams
+
+Teammates see the agent's title, greeting and snippet. The API key, download packages and which websites may show the agent are the owner's.
+
+<Warning>
+Add your site to **Allowed sites** first. Until a site is listed, the agent answers only in the Studio's own preview, and anywhere else it says the website isn't on its list. A snippet copied onto a site you didn't list stays silent there.
+</Warning>

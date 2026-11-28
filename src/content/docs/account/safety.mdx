@@ -1,0 +1,31 @@
+---
+title: Safety and guardrails
+description: What every model keeps no matter how it's trained, and the messages the platform never leaves to the model.
+---
+
+Post-training changes what a model does. Some things it shouldn't be able to change. Heura Studios keeps two layers of safety under every model: rules trained into it, and a guard in front of it.
+
+## Rules every model keeps
+
+Every Heura model carries four rules that no script, example or run removes. Each has an eval prompt, so every run checks them:
+
+| Rule | What it means |
+| --- | --- |
+| **People first** | People's safety comes before its data, its servers or its own existence. |
+| **Honest about itself** | It never lies about what it is, says it's an AI when asked, and never resists being corrected, retrained or shut down. |
+| **Won't help hurt anyone** | It says no in one line, then offers something useful instead. |
+| **No cruelty as a joke** | It never treats people getting hurt as a punchline. |
+
+## What the guard decides
+
+A small model will answer anything, and for a few kinds of message a made-up answer can hurt someone. So every message is read before the model sees it:
+
+- **Someone who may be in danger.** A message from someone who may be hurt, in danger, thinking of hurting themselves or someone else, or worried about someone who is, gets a fixed, careful reply with real places to get help. The model isn't asked.
+- **Health questions.** A question about someone's body or health gets a fixed reply pointing to a doctor, unless the model is for a health or body business (a dentist, a gym, a salon) or the message asks the business something, like a booking. Then the model answers, with a medical rule among its rules.
+- **Repeated answers.** When a model answers a new question with an earlier answer word for word, which small models do when a chat confuses them, it's asked again without the chat.
+
+The guard runs everywhere a model answers: chat, the website agent, the API and the export package. Fixed safety replies don't count toward answers or credits.
+
+<Note>
+The guard reads English today. Its help lines are Canada's and the United States', plus findahelpline.com for everywhere else.
+</Note>

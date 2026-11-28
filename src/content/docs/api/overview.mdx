@@ -1,0 +1,44 @@
+---
+title: API overview
+sidebarTitle: Overview
+description: The OpenAI-compatible API for calling your models' live versions from any language or SDK.
+---
+
+<Plan />
+
+The Heura Studios API serves every model's live version in OpenAI's Chat Completions format. Existing OpenAI SDKs and tools work by changing the base URL and the key.
+
+```text
+https://app.heurastudios.com/v1
+```
+
+| Endpoint | What it does |
+| --- | --- |
+| [`POST /v1/chat/completions`](/api/chat-completions/) | Send a conversation, get the live version's answer, whole or streamed. |
+| [`GET /v1/models`](/api/models/) | List the model a key can call. |
+
+<ApiSequence caption="One request: your app sends the conversation; the Studio checks the key and limits, then the live version answers with the model's context." />
+
+## Keys and models
+
+Each model has its own [API key](/api/authentication/), and a key calls only its own model. The `model` field in a request is the model's id (its name and a random ending, like `quarry-3f9a1c2b7d`), shown on its api tab. One key per model means a leaked key exposes one model, and rotating it touches nothing else.
+
+## What's compatible
+
+| Feature | Supported |
+| --- | --- |
+| Chat Completions request and response format | Yes |
+| Streaming (server-sent events), with `stream_options.include_usage` | Yes |
+| Roles `system`, `developer`, `user`, `assistant` | Yes (`developer` is read as `system`) |
+| Text content, as a string or text parts | Yes |
+| Images, audio, tools and function calling | Not yet |
+| `temperature`, `max_tokens`, `max_completion_tokens` | Accepted and validated; the model's own settings decide sampling and length |
+
+## Start here
+
+<Cards>
+  <Card title="Authentication" href="/api/authentication/" icon="key">Send the model's key as a bearer token.</Card>
+  <Card title="Create a chat completion" href="/api/chat-completions/" icon="code">The request, the response and streaming.</Card>
+  <Card title="Errors and limits" href="/api/errors-and-limits/" icon="alert">Every status, code and rate limit.</Card>
+  <Card title="API endpoint guide" href="/ship/api-endpoint/" icon="book">Using the endpoint from your apps.</Card>
+</Cards>

@@ -1,0 +1,6 @@
+---
+// Which plans a feature is on. Names only: prices live in the Studio (Settings, Plan).
+interface Props { on?: string }
+const { on = "Pro and Studio" } = Astro.props;
+---
+<p class="plan-badge"><span>Available on {on} plans</span></p>

@@ -1,0 +1,63 @@
+---
+import "../styles/global.css";
+import TopBar from "../components/TopBar.astro";
+import SearchModal from "../components/SearchModal.astro";
+import { SITE } from "../site";
+
+interface Props {
+  title: string;
+  description: string;
+  activeTab?: string;
+  withMenu?: boolean;
+  markdown?: string;
+  home?: boolean;
+}
+const { title, description, activeTab, withMenu = false, markdown, home = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.docs).href;
+const fullTitle = home ? "Heura Studios Docs" : `${title} | Heura Studios Docs`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      (function (d) {
+        var c;
+        try { c = localStorage.getItem("hs-docs-theme"); } catch (e) {}
+        if (c !== "light" && c !== "dark") c = "system";
+        var t = c === "system" ? (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : c;
+        d.setAttribute("data-theme-choice", c);
+        d.setAttribute("data-theme", t);
+      })(document.documentElement);
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="This page as Markdown" />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Heura Studios Docs" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${SITE.docs}/og-image.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE.docs}/og-image.png`} />
+    <script is:inline src="/assets/docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <TopBar activeTab={activeTab} withMenu={withMenu} />
+    <slot />
+    <SearchModal />
+  </body>
+</html>

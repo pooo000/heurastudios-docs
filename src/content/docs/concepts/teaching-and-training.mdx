@@ -1,0 +1,39 @@
+---
+title: Teaching and training
+description: Two ways a model learns. Teaching adds reference it reads on every answer; training builds lessons into its weights.
+---
+
+Everything you give a model reaches it in one of two ways. **Teaching** is instant: what you add is read as reference on the next answer. **Training** takes a run: lessons are built into a new LoRA version, which answers that way even where no reference matches.
+
+<TeachVsTrain caption="The same examples and fixes do both jobs: they're matched as reference right away, and the next run trains them in." />
+
+## Teaching is instant
+
+Files, rules, examples, fixes and what interviews save go into every answer as reference from the moment you add them. For each question, the Studio finds the parts of your files that match, the examples and fixes most like it, and every rule and fact. Change one, and the next answer follows it.
+
+Teaching is the right tool when the information changes often, when it's long (policies, product pages, manuals), or when you need a change live in seconds.
+
+## Training takes a run
+
+A run builds your examples and fixes into a new checkpoint: a LoRA adapter on the base model. The trained model has internalized the pattern, so it answers in your format and your way of reasoning on questions no example covers, and it does so without spending context on reference.
+
+Training is the right tool for behavior: the shape of an answer, a way of working through a problem, a classification boundary, a tone that holds across thousands of questions.
+
+## Which to use
+
+| You want the model to | Use |
+| --- | --- |
+| Know a fact that changes weekly | A rule, or a file |
+| Answer from a 40-page policy | Files |
+| Always follow a constraint | A rule in the script, plus a test that checks it |
+| Answer in a specific format, every time | Examples, then training |
+| Stop making a mistake you saw in chat | **Fix** it: it's reference at once, and the next run trains it |
+| Learn a task the base can't do | Examples, then training, with held-out tests |
+
+## The two together
+
+The usual loop: teach first, chat to check, fix what's wrong, then train once there's enough to learn. A run needs at least 5 examples and fixes, and at least one test question to score it on.
+
+<Note>
+A model can answer with an outside engine (Claude, GPT, Gemini or your own model server) instead of Heura Arche. Teaching works the same on any engine. Training always builds a Heura Arche checkpoint, and examples an outside engine wrote are kept as reference but never trained on, since those providers' terms forbid training on their outputs. See [Connections](/workspace/connections/).
+</Note>

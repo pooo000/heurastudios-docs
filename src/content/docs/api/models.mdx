@@ -1,0 +1,35 @@
+---
+title: List models
+description: Return the model a key can call, in OpenAI's model list format.
+---
+
+<Endpoint method="GET" path="/v1/models" />
+
+Lists the models the key can call. A key belongs to one model, so the list has one entry. Use it to check a key works and to read the model's id.
+
+```bash
+curl https://app.heurastudios.com/v1/models \
+  -H "Authorization: Bearer $HEURA_API_KEY"
+```
+
+## Response
+
+```json
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "quarry-3f9a1c2b7d",
+      "object": "model",
+      "created": 1795230000,
+      "owned_by": "Fernbrook"
+    }
+  ]
+}
+```
+
+<Params title="Fields">
+  <Param name="id" type="string">The model's id: what `model` takes in a chat completion.</Param>
+  <Param name="created" type="integer">When the model was created, in Unix seconds.</Param>
+  <Param name="owned_by" type="string">The company named in the model's script, or `heura-studio` when it names none.</Param>
+</Params>

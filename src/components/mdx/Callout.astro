@@ -1,0 +1,14 @@
+---
+import Icon from "../Icon.astro";
+interface Props { kind?: "note" | "tip" | "warning"; title?: string }
+const { kind = "note", title } = Astro.props;
+const icon = { note: "info", tip: "bulb", warning: "alert" }[kind];
+const label = { note: "Note", tip: "Tip", warning: "Important" }[kind];
+---
+<aside class={`callout callout-${kind}`} aria-label={title ?? label}>
+  <span class="callout-icon"><Icon name={icon} size={16} /></span>
+  <div class="callout-body">
+    {title && <p class="callout-title">{title}</p>}
+    <slot />
+  </div>
+</aside>

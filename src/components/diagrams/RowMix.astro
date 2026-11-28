@@ -1,0 +1,27 @@
+---
+import Figure from "../mdx/Figure.astro";
+import { DIAGRAMS } from "../../lib/diagrams";
+const { caption } = Astro.props;
+const replay = Array.from({ length: 52 }, (_, i) => [470 + (i % 13) * 21, 74 + Math.floor(i / 13) * 21]);
+---
+<Figure caption={caption}>
+  <svg class="dg" viewBox="0 0 760 196" role="img" aria-label={DIAGRAMS.RowMix}>
+    <text class="b" x="10" y="28">New lesson</text>
+    <text class="small muted" x="10" y="46">3 rows</text>
+    {[0, 1, 2].map((i) => <rect class="box-ink" x={10 + i * 36} y="74" width="28" height="28" rx="6" />)}
+    <text class="small muted" x="10" y="130">as taught, then</text>
+    <text class="small muted" x="10" y="145">reworded twice</text>
+
+    <text class="b" x="230" y="28">Learned lesson</text>
+    <text class="small muted" x="230" y="46">2 rows</text>
+    {[0, 1].map((i) => <rect class="box box-strong" x={230 + i * 36} y="74" width="28" height="28" rx="6" />)}
+    <text class="small muted" x="230" y="130">trained before,</text>
+    <text class="small muted" x="230" y="145">kept fresh</text>
+
+    <text class="b" x="470" y="28">Replay mix</text>
+    <text class="small muted" x="470" y="46">52 rows</text>
+    {replay.map(([rx, ry]) => <rect class="box-panel" x={rx} y={ry} width="15" height="15" rx="3" />)}
+    <text class="small muted" x="470" y="178">general rows, so the model keeps</text>
+    <text class="small muted" x="470" y="193">what it already knew</text>
+  </svg>
+</Figure>

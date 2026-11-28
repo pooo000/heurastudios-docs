@@ -1,0 +1,39 @@
+---
+title: Base models
+description: The model a run starts from. Heura Arche today, the Heura family ahead, open models you import, and outside engines you connect.
+---
+
+Every version is a LoRA adapter trained on a **base model**. The base decides what a model can do before any training: its languages, its reasoning, its size and where it can run. The Studio is the infrastructure; the base is what each run starts from.
+
+## Heura Arche
+
+**Available.** Heura Arche is the base every notebook starts from. It's a 2B-parameter model, post-trained by Heura Studios from Qwen3-VL-2B-Instruct (Apache 2.0) to do one thing well: learn the skill you give it from few examples, and keep what it already knew while it does.
+
+- **Input and output:** text. The API reads text messages only.
+- **Where it runs:** on Heura Studios' servers for chat, the API and the website agent. In a [runtime package](/ship/export-package/), on your own computer.
+- **Size on disk:** about 4.3 GB, fetched once the first time a runtime package starts.
+- **Training:** LoRA adapters; every run's replay mix protects what the base already knows.
+
+## The Heura family
+
+| Model | Status | What it's for |
+| --- | --- | --- |
+| **Heura Arche** | Available | The 2B base for every notebook today |
+| **Heura Asteria** | Waitlist | The GPU family: about four times as capable as Arche, planned in 2B, 10B and 50B sizes you pick by use case |
+| **Heura Aniketos** | Research | The most capable tier |
+
+Join the Asteria waitlist from the **Asteria** tab in the Studio, or at [heurastudios.com/asteria](https://heurastudios.com/asteria/). You can join with or without an account; account holders get priority.
+
+## Model families
+
+The train-anything engine picks a family from the rows you give it: **text** rows train on Heura Arche, and **sound** clips train on a sound base (an Audio Spectrogram Transformer). A model's settings can override the choice. See [Sound models](/build/sound-models/).
+
+## Imported open models
+
+<Plan />
+
+On Pro and Studio you can import an open model from Hugging Face, up to about 4B parameters, and teach, train and serve it like Heura Arche. Bigger bases cost more credits in proportion to their size. See [Import open models](/workspace/import-models/).
+
+## Outside engines
+
+A model can also answer with Claude, GPT, Gemini or your own model server through a [connection](/workspace/connections/). Teaching works the same on any engine; training builds Heura Arche checkpoints, and GPT can be fine-tuned on OpenAI from the Studio plan.

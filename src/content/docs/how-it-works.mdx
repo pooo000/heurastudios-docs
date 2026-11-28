@@ -1,0 +1,46 @@
+---
+title: How Heura Studios works
+sidebarTitle: How it works
+description: The architecture behind a notebook, a training run, a version and an answer.
+---
+
+Heura Studios has three layers. The **Studio** is where you define a model: its script, data, tests and settings. The **trainer** turns that definition into versions: LoRA adapters trained on a base model. **Serving** answers with whichever version is live, over the API, on your website and in chat. Downloads take a version off the platform entirely.
+
+<Architecture caption="Builders reach the Studio through the browser or Agent mode. Runs make versions; the release gate decides which one Serving answers with." />
+
+## What a model is
+
+A model in Heura Studios is three things put together at answer time:
+
+1. **A base model.** Heura Arche by default, a 2B-parameter model post-trained by Heura Studios to learn quickly from few examples. Imported open models and outside engines are options on paid plans. See [Base models](/concepts/base-models/).
+2. **Its context.** The script compiles into who the model is, its voice, its rules and its facts. Files, examples and fixes are matched to each question. All of it is read on every answer, so changes take effect immediately.
+3. **Its live version.** A LoRA adapter, a small set of weights trained on top of the base, holding what training runs built in. Version 0 is the base itself, before any training.
+
+An answer is the base model, with the live adapter loaded, reading the model's context and the conversation.
+
+## Teaching and training
+
+There are two ways to change what a model does, and they work on different timescales. **Teaching** adds reference: files, rules, examples and fixes, read on the very next answer. **Training** builds lessons into weights through a run, so the model answers that way even where no reference matches. Most models use both. See [Teaching and training](/concepts/teaching-and-training/).
+
+## What a run does
+
+A run is one press of **Train** (or one the Studio starts by itself). It answers your tests with the live version first, prepares training rows from your examples and fixes plus a replay mix, trains rounds of LoRA on the base, and checks every lesson and every test after each round. It keeps going until every lesson is right and accuracy reaches your target, then saves the best round as the next version. See [Training runs](/build/training-runs/).
+
+## How a version ships
+
+The [release gate](/concepts/versions-and-the-release-gate/) compares the new version with the live one, prompt by prompt, on held-out tests: questions no example asks. Fixed means it failed before and passes now; broke means the other way round. The new version goes live unless it broke more than it fixed. When it goes live, it answers everywhere at once.
+
+<ShipOptions caption="A live version ships four ways: two hosted by Heura Studios, two on your own infrastructure." />
+
+## Where it runs
+
+- **Hosting.** The Studio, training and serving run on Heura Studios' own servers in Canada. Heura Arche runs there too, so nothing is sent to an outside AI company unless you connect one.
+- **Training capacity.** One training runs at a time across the server. Runs wait in line, and between rounds a long run gives its slot to the next one in line, so short runs aren't stuck behind long ones. Any run is stopped after 8 hours.
+- **Downloads.** An adapter or a runtime package holds only that one model, and runs entirely on your hardware.
+
+## Next
+
+<Cards>
+  <Card title="Notebooks" href="/concepts/notebooks/" icon="notebook">Every part of a model's workspace, and what it's for.</Card>
+  <Card title="Versions and the release gate" href="/concepts/versions-and-the-release-gate/" icon="gate">How a version earns its way live.</Card>
+</Cards>

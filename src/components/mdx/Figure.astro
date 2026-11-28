@@ -1,0 +1,9 @@
+---
+// A diagram's frame: the drawing scrolls sideways on a phone instead of shrinking past reading.
+interface Props { caption?: string }
+const { caption } = Astro.props;
+---
+<figure class="figure">
+  <div class="figure-scroll"><slot /></div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

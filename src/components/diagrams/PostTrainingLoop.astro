@@ -1,0 +1,38 @@
+---
+import Figure from "../mdx/Figure.astro";
+import { DIAGRAMS } from "../../lib/diagrams";
+const { caption } = Astro.props;
+const steps = [
+  ["01", "Script", "who it is,", "its rules"],
+  ["02", "Data", "examples,", "fixes, files"],
+  ["03", "Evals", "held-out", "test questions"],
+  ["04", "Train", "LoRA rounds", "on a base"],
+  ["05", "Gate", "fixed vs", "broke"],
+  ["06", "Serve", "API, website,", "adapter"],
+];
+const W = 104, G = 23, X0 = 10, Y = 48, H = 56;
+const x = (i: number) => X0 + i * (W + G);
+---
+<Figure caption={caption}>
+  <svg class="dg" viewBox="0 0 760 160" role="img" aria-label={DIAGRAMS.PostTrainingLoop}>
+    <defs>
+      <marker id="ptl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M0 1 9 5 0 9z" class="head" />
+      </marker>
+    </defs>
+    <path class="wire dash" d={`M${x(5) + W / 2} ${Y} V26 H${x(1) + W / 2} V${Y - 2}`} marker-end="url(#ptl-a)" />
+    <text class="small muted" x={(x(1) + x(5) + W) / 2} y="18" text-anchor="middle">fixes from chat and production become new lessons</text>
+    {steps.map(([n, title, a, b], i) => (
+      <g>
+        <rect class={i === 4 ? "box box-ink" : "box"} x={x(i)} y={Y} width={W} height={H} rx="10" />
+        <text class={i === 4 ? "small on-ink-muted" : "small muted"} x={x(i) + 12} y={Y + 20}>{n}</text>
+        <text class={i === 4 ? "b on-ink" : "b"} x={x(i) + 12} y={Y + 41}>{title}</text>
+        <text class="small muted" x={x(i) + W / 2} y={Y + H + 22} text-anchor="middle">{a}</text>
+        <text class="small muted" x={x(i) + W / 2} y={Y + H + 37} text-anchor="middle">{b}</text>
+        {i < steps.length - 1 && (
+          <path class="wire" d={`M${x(i) + W} ${Y + H / 2} H${x(i + 1) - 1}`} marker-end="url(#ptl-a)" />
+        )}
+      </g>
+    ))}
+  </svg>
+</Figure>

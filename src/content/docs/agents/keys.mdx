@@ -1,0 +1,40 @@
+---
+title: Agent keys and permissions
+sidebarTitle: Keys and permissions
+description: How agent keys work, what they can reach, their limits, and how to revoke one.
+---
+
+An **agent key** lets an AI agent act in your Studio as your account, through Agent mode. Treat it like a password: anyone with it can build, train and release your models.
+
+## The key
+
+- **Format:** `hs_agent_` followed by 43 characters (256 bits of randomness).
+- **Shown once.** Heura Studios stores only its SHA-256 hash, with its name, when it was made, when it was last used and a short hint so you can tell keys apart.
+- **Up to 10 keys** per account, each with a name of up to 40 characters.
+
+## Making and revoking
+
+Keys are made and revoked only by a person, logged in, in **Settings**, **Account**, **Agent mode**. An agent can't make, list or revoke keys, even with a valid key of its own. **Revoke** takes effect on the next call: the key stops working everywhere at once.
+
+## What a key reaches
+
+A key has the full powers of its account's model workspace: every model the account can open, with the account's own role on each (owner, or teammate). There are no scopes; a key either works for the account or it doesn't.
+
+A key never reaches the account itself: not the password, devices, billing, plan, privacy settings, teammates, connections or agent keys. And it never gives a person's consent: when an action needs one, the agent is told a person has to agree in the Studio first.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Calls per key | 120 a minute |
+| Calls across an account's keys | 300 a minute |
+| Calls with an invalid key, per network | 30 a minute |
+
+A refused call returns the Studio's own words with its status, and `retry_after` when waiting helps. Agent mode is on the Pro and Studio plans; a key on an account without it gets 403.
+
+## Good practice
+
+- One key per agent and machine, named for it.
+- Store keys in environment variables or a secret manager, never in a repository.
+- Revoke keys you no longer use. **Last used** shows which ones are idle.
+- Review a model's activity after an agent session: every action is logged under the key's name.

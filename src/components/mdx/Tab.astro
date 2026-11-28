@@ -1,0 +1,5 @@
+---
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<div class="tab-panel" data-title={title}><p class="tab-fallback-title">{title}</p><slot /></div>

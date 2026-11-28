@@ -1,0 +1,35 @@
+---
+import Figure from "../mdx/Figure.astro";
+import { DIAGRAMS } from "../../lib/diagrams";
+const { caption } = Astro.props;
+const steps: [number, number, string, string][] = [
+  [10, 112, "Clip", "2 s WAV"],
+  [140, 150, "Sound base", "AST + LoRA"],
+  [310, 112, "Label", "two-claps"],
+  [440, 150, "Command", "one JSON line"],
+  [610, 140, "Your program", "lights toggle"],
+];
+---
+<Figure caption={caption}>
+  <svg class="dg" viewBox="0 0 760 196" role="img" aria-label={DIAGRAMS.SoundPipeline}>
+    <defs>
+      <marker id="snd-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M0 1 9 5 0 9z" class="head" />
+      </marker>
+    </defs>
+    <text class="small muted" x="10" y="30">record or upload, label each clip, mark it example or test</text>
+    {steps.map(([bx, bw, title, sub], i) => (
+      <g>
+        <rect class={i === 1 ? "box box-ink" : "box"} x={bx} y="52" width={bw} height="54" rx="10" />
+        <text class={i === 1 ? "b on-ink" : "b"} x={bx + 12} y="75">{title}</text>
+        <text class={i === 1 ? "small on-ink-muted" : "small muted"} x={bx + 12} y="93">{sub}</text>
+        {i < steps.length - 1 && (
+          <path class="wire" d={`M${bx + bw} 79 H${steps[i + 1][0] - 1}`} marker-end="url(#snd-a)" />
+        )}
+      </g>
+    ))}
+    <path class="bracket" d="M140 126 V136 H750 V126" />
+    <text class="small muted" x="445" y="158" text-anchor="middle">downloaded, it runs on your computer:</text>
+    <text class="small muted" x="445" y="174" text-anchor="middle">nothing it hears leaves the machine</text>
+  </svg>
+</Figure>

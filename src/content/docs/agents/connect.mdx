@@ -1,0 +1,70 @@
+---
+title: Connect an agent
+description: Make an agent key, then add Heura Studios to Claude Code or any MCP client, or call it over plain HTTP.
+---
+
+<Plan />
+
+<Steps>
+  <Step title="Make an agent key">
+    In the Studio, open **Settings**, then **Account**, then **Agent mode**. Name the key after the agent that will use it (like `claude-code-laptop`) and create it. Copy the key now: it's shown once, and Heura Studios keeps only its hash.
+  </Step>
+  <Step title="Add Heura Studios to your agent">
+    <Tabs>
+      <Tab title="Claude Code">
+        ```bash
+        claude mcp add --transport http heura-studios https://app.heurastudios.com/mcp \
+          --header "Authorization: Bearer hs_agent_..."
+        ```
+      </Tab>
+      <Tab title="Other MCP clients">
+        ```json
+        {
+          "mcpServers": {
+            "heura-studios": {
+              "url": "https://app.heurastudios.com/mcp",
+              "headers": { "Authorization": "Bearer hs_agent_..." }
+            }
+          }
+        }
+        ```
+      </Tab>
+      <Tab title="Plain HTTP">
+        ```bash
+        curl https://app.heurastudios.com/agent/heura_read \
+          -H "Authorization: Bearer hs_agent_..." \
+          -H "Content-Type: application/json" \
+          -d '{"what": "models"}'
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Give it a task">
+    Ask in plain language. The agent reads the Studio's instructions when it connects and starts from your list of models:
+
+    ```text title="Prompt"
+    List my Heura Studios models and tell me which one has the lowest held-out accuracy.
+    ```
+
+    ```text title="Prompt"
+    Add these 30 examples to Quarry, write 8 held-out tests from our real questions, train it, and tell me what the run fixed and broke.
+    ```
+  </Step>
+</Steps>
+
+## Compatibility
+
+The MCP door speaks Streamable HTTP, stateless JSON-RPC, with protocol versions `2025-11-25`, `2025-06-18` and `2025-03-26`. It works with:
+
+- Claude Code
+- The Claude API's MCP connector
+- OpenAI's Responses API and Agents SDK
+- Cursor
+- Gemini CLI
+- any other MCP client
+
+Agents without MCP use the same tools over [plain HTTP](/agents/http/).
+
+<Tip>
+Keep the key in an environment variable (`HEURA_AGENT_KEY`) rather than in a config file you might commit, and make one key per agent and machine so you can revoke one without the others.
+</Tip>

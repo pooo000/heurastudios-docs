@@ -1,0 +1,37 @@
+---
+title: Datasets
+description: 100 ready-made training sets across ten subjects, in the format the Studio trains on. Add one to a model in a step, or download the CSV.
+---
+
+The **Datasets** tab in the Studio is a library of 100 training sets, each a CSV of question and answer pairs ready for [Import CSV](/build/examples-and-fixes/). Add a set to one of your models in one step, or download it and edit it first. The same library is browsable at [heurastudios.com/datasets](https://heurastudios.com/datasets/).
+
+## What's in the library
+
+| Subject | Sets | Examples |
+| --- | --- | --- |
+| Coding | 24 | Python, JavaScript, TypeScript, Java, C# and .NET, SQL, Write SQL from plain English, Python practice problems |
+| Engineering | 14 | Mechanical and civil engineering, circuit design, microcontrollers and embedded systems, FPGA and digital logic, Arduino projects |
+| Identify | 12 | Banking requests, support requests, emotions, financial news sentiment, contract clause types, unfair terms of service, the language of a text |
+| Science | 12 | Math word problems, algebra, probability, geometry, number theory |
+| Business | 11 | Customer support replies, workplace and HR questions, personal finance, law questions |
+| IT | 8 | PC and Windows troubleshooting, Linux desktop and command line, servers and system administration |
+| CAD and 3D | 7 | CAD modeling, 3D modeling in Blender, 3D printing, PCB design and layout |
+| Language | 6 | Translation (Spanish, French, Chinese), grammar and usage, summarization |
+| Knowledge | 4 | Answering from a passage, yes or no from a passage, trivia |
+| Everyday | 2 | Cooking, travel |
+
+Most sets hold close to 1,000 rows, the most one import takes.
+
+## Identify sets
+
+The **Identify** sets train classifiers: the answer is a label, not prose. They're the fastest way to build a router that sends a request to the right queue, a sentiment tagger or a clause classifier. Pair them with tests whose must-include is the label.
+
+## Where the data comes from
+
+Every set is built from openly licensed sources written by people, never from an outside model's answers: Stack Exchange and Stack Overflow, Spider, BANKING77, CLINC150, GoEmotions, LexGLUE, Tatoeba and others. Licenses include CC BY, CC BY-SA, MIT and Apache 2.0, and each set lists its source and license. Where a license asks for attribution row by row, the set has a credits page with every row's links and authors.
+
+## Using a set well
+
+- **Start broad, then specialize.** Import a set for the general skill, then add 20 to 50 examples in your own domain: your schema, your products, your terms.
+- **Don't test on it.** Write tests from your own real questions, so they're held out and measure what your model will actually face.
+- **Trim before you train.** A set teaches whatever is in it. Remove rows that don't match how you want your model to answer.

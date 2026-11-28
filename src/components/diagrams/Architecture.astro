@@ -1,0 +1,53 @@
+---
+import Figure from "../mdx/Figure.astro";
+import { DIAGRAMS } from "../../lib/diagrams";
+const { caption } = Astro.props;
+type B = [number, number, number, number, string, string, string?, boolean?];
+const boxes: B[] = [
+  [10, 64, 150, 60, "Your team", "in the browser"],
+  [10, 164, 150, 60, "Agents", "over MCP or HTTP"],
+  [220, 64, 160, 60, "Studio", "script, data,", "evals, chat"],
+  [400, 64, 140, 60, "Serving", "the live version"],
+  [220, 164, 160, 60, "Trainer", "LoRA rounds,", "one queue"],
+  [400, 164, 140, 60, "Versions", "v1, v2, v3,", "release gate", true],
+  [600, 52, 150, 50, "Your apps", "OpenAI SDK"],
+  [600, 116, 150, 50, "Your website", "one script tag"],
+  [600, 190, 150, 60, "Your stack", "adapter or", "runtime package"],
+];
+---
+<Figure caption={caption}>
+  <svg class="dg" viewBox="0 0 760 312" role="img" aria-label={DIAGRAMS.Architecture}>
+    <defs>
+      <marker id="arc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M0 1 9 5 0 9z" class="head" />
+      </marker>
+    </defs>
+    <text class="small muted" x="10" y="36">Builders</text>
+    <rect class="zone" x="200" y="22" width="360" height="282" rx="14" />
+    <text class="small muted" x="216" y="44">app.heurastudios.com</text>
+    <text class="small muted" x="600" y="36">Where it runs</text>
+    <text class="small muted" x="216" y="262">Hosted in Canada. Heura Arche</text>
+    <text class="small muted" x="216" y="278">runs here; runs queue, one</text>
+    <text class="small muted" x="216" y="294">trains at a time.</text>
+
+    {boxes.map(([bx, by, bw, bh, title, a, b, ink]) => (
+      <g>
+        <rect class={ink ? "box box-ink" : "box"} x={bx} y={by} width={bw} height={bh} rx="10" />
+        <text class={ink ? "b on-ink" : "b"} x={bx + 12} y={by + 22}>{title}</text>
+        <text class={ink ? "small on-ink-muted" : "small muted"} x={bx + 12} y={by + 38}>{a}</text>
+        {b && <text class={ink ? "small on-ink-muted" : "small muted"} x={bx + 12} y={by + 52}>{b}</text>}
+      </g>
+    ))}
+
+    <path class="wire" d="M160 88 H218" marker-end="url(#arc-a)" />
+    <path class="wire" d="M160 194 H186 V110 H218" marker-end="url(#arc-a)" />
+    <path class="wire" d="M300 124 V162" marker-end="url(#arc-a)" />
+    <text class="small muted" x="308" y="148">start a run</text>
+    <path class="wire" d="M380 194 H398" marker-end="url(#arc-a)" />
+    <path class="wire" d="M470 164 V126" marker-end="url(#arc-a)" />
+    <text class="small muted" x="478" y="149">gate</text>
+    <path class="wire" d="M540 82 H570 V77 H598" marker-end="url(#arc-a)" />
+    <path class="wire" d="M540 104 H570 V141 H598" marker-end="url(#arc-a)" />
+    <path class="wire dash" d="M540 204 H570 V220 H598" marker-end="url(#arc-a)" />
+  </svg>
+</Figure>

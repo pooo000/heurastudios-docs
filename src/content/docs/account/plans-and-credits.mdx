@@ -1,0 +1,55 @@
+---
+title: Plans and credits
+description: How plans, credits and limits work. Current prices and your balance are in the Studio, under Settings, Plan.
+---
+
+Heura Studios meters usage in **credits**, on top of a monthly plan. Prices, the credits each plan includes and your balance are in the Studio under **Settings**, **Plan**.
+
+## Plans
+
+| | Free | Pro | Studio |
+| --- | --- | --- | --- |
+| Who it's for | Evaluating the platform | One builder | A team |
+| Notebooks, scripts, data, tests and training | Yes | Yes | Yes |
+| Credits every month | Included | More | Most |
+| Buy more credits | | Yes | Yes |
+| Daily limits on answers and trainings | Yes | | |
+| API endpoint | | Yes | Yes |
+| LoRA downloads and runtime packages | | Yes | Yes |
+| Agent mode | | Yes | Yes |
+| Claude, GPT, Gemini and your own model server | | Yes | Yes |
+| Import open models, upload adapters | | Yes | Yes |
+| Teammates | | Yes | More |
+| Fine-tune GPT on OpenAI | | | Yes |
+| No "Powered by" on the website agent | | | Yes |
+
+Above Studio, yearly contracts cover larger teams and custom terms. [Book a demo](https://cal.com/ryan-tian-12q9bf/heura-studios-demo) to talk it through.
+
+## Credits
+
+Credits pay for what uses the model:
+
+- **Answers.** Each answer the model writes: in chat, interviews, the website agent, the API, an exam question, and checks during training.
+- **Training.** The rows a run studies.
+
+A base model bigger than Heura Arche costs more in proportion to its size. A model answering with Claude, GPT or Gemini through your own key uses no credits: the provider bills you directly. A refused answer, training or test run takes no credit.
+
+## How a month works
+
+- Every plan gets its credits each month. A month's credits don't carry over.
+- On Pro and Studio, credits you buy are used after the month's, oldest first, and **never expire**.
+- Teammates' answers and runs use the owner's credits.
+- Free has daily limits on answers and trainings and an hourly limit on test runs. Every limit says what it is, when it opens again, and what Pro includes.
+- Before a run, **Train** shows the credits it can take and what you have.
+
+## Running out
+
+When an account is out of credits, chat and Train say so with a link to the Plan page, the website agent tells visitors the assistant is busy, and the API answers 429 with `insufficient_quota`. The owner gets one email the first time a month runs out.
+
+## Where to see it
+
+**Settings**, **Plan** shows the balance, the month's bar and when it renews, what was bought, what the month went on, and **Buy credits**. The ring on the account button shows how much is left at a glance.
+
+<Note>
+If your Plan tab says plans aren't on yet, nothing is metered and every limit stays as it is today. Accounts made before plans go on keep their current limits for 30 days after.
+</Note>

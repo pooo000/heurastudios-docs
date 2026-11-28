@@ -1,0 +1,13 @@
+---
+interface Props { name: string; type?: string; required?: boolean; default?: string }
+const { name, type, required = false, default: def } = Astro.props;
+---
+<div class="param">
+  <div class="param-head">
+    <code class="param-name">{name}</code>
+    {type && <span class="param-type">{type}</span>}
+    {required ? <span class="param-req">required</span> : <span class="param-opt">optional</span>}
+    {def && <span class="param-default">default <code>{def}</code></span>}
+  </div>
+  <div class="param-body"><slot /></div>
+</div>

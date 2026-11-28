@@ -1,0 +1,42 @@
+---
+title: Privacy and data
+description: Where your data lives, what can leave the platform, and the controls you have over both.
+---
+
+## Where your data lives
+
+Your models, their data and their versions live on Heura Studios' own servers in Canada. Heura Arche runs there too, so a model on Heura Arche sends nothing to an outside AI company.
+
+Data leaves only when you choose:
+
+- **A connection.** A model you connect to Claude, GPT, Gemini or a model server sends that provider what each answer needs. See [what goes to the provider](/workspace/connections/#what-goes-to-the-provider).
+- **A download.** An adapter or a runtime package holds only that one model.
+
+The **Privacy** page in the Studio shows every call to an outside provider.
+
+## Your controls
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Keep everything on this server** | Off | No model of yours answers with an outside engine, and no connection makes a call. |
+| **Use my data to improve Heura** | Off | Lets Heura Studios use your data to improve Heura models. Off unless you turn it on. |
+
+Every change to these settings is kept with its time, so there's a record of what you chose and when.
+
+## Keys and secrets
+
+- **API keys** are stored as hashes. Heura Studios can't read a model's key; copy it when it's shown.
+- **Agent keys** are stored as SHA-256 hashes, and shown once.
+- **Connection keys** are stored encrypted, and decrypted in memory only to make each call.
+
+## Downloads and logs
+
+Download packages and adapter zips are kept on the server for a day after they're made, available only to the model and account they were made for, and then deleted. Run logs trim the server's own paths before anything is saved.
+
+## Deleting
+
+Deleting a model deletes its data and versions. Deleting your account deletes your models and credits; download anything you want to keep first.
+
+## Policies
+
+The [Privacy Policy](https://heurastudios.com/privacy/) and [Terms of Service](https://heurastudios.com/terms/) are the binding versions of everything on this page.

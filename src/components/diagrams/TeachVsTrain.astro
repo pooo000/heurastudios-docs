@@ -1,0 +1,37 @@
+---
+import Figure from "../mdx/Figure.astro";
+import { DIAGRAMS } from "../../lib/diagrams";
+const { caption } = Astro.props;
+---
+<Figure caption={caption}>
+  <svg class="dg" viewBox="0 0 760 252" role="img" aria-label={DIAGRAMS.TeachVsTrain}>
+    <defs>
+      <marker id="tvt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M0 1 9 5 0 9z" class="head" />
+      </marker>
+    </defs>
+
+    <text class="b" x="10" y="24">Teaching</text>
+    <text class="small muted" x="10" y="42">takes effect on the next answer</text>
+    <rect class="box" x="10" y="56" width="430" height="48" rx="10" />
+    <text x="225" y="85" text-anchor="middle">files · rules · examples · fixes</text>
+    <path class="wire" d="M440 80 H496" marker-end="url(#tvt-a)" />
+    <rect class="box" x="498" y="56" width="122" height="48" rx="10" />
+    <text class="b" x="510" y="76">Context</text>
+    <text class="small muted" x="510" y="92">per question</text>
+
+    <text class="b" x="10" y="150">Training</text>
+    <text class="small muted" x="10" y="168">takes effect when a version goes live</text>
+    <rect class="box" x="10" y="182" width="430" height="48" rx="10" />
+    <text x="225" y="211" text-anchor="middle">examples · fixes · replay mix</text>
+    <path class="wire" d="M440 206 H496" marker-end="url(#tvt-a)" />
+    <rect class="box box-ink" x="498" y="182" width="122" height="48" rx="10" />
+    <text class="b on-ink" x="510" y="202">New version</text>
+    <text class="small on-ink-muted" x="510" y="218">after the gate</text>
+
+    <rect class="box" x="660" y="118" width="90" height="48" rx="10" />
+    <text class="b" x="705" y="147" text-anchor="middle">Answer</text>
+    <path class="wire" d="M620 80 H640 V132 H658" marker-end="url(#tvt-a)" />
+    <path class="wire" d="M620 206 H640 V152 H658" marker-end="url(#tvt-a)" />
+  </svg>
+</Figure>

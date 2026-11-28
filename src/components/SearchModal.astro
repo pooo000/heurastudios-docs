@@ -1,0 +1,22 @@
+---
+// The search dialog (⌘K, Ctrl+K or /): Pagefind's index, built after the site (npm run build), read in the browser.
+import Icon from "./Icon.astro";
+---
+<div class="search" id="search" hidden data-search>
+  <div class="search-scrim" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search the documentation">
+    <label class="search-field">
+      <Icon name="search" size={16} />
+      <input id="search-input" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" />
+      <kbd class="kbd">esc</kbd>
+    </label>
+    <ul class="search-results" id="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="search-empty" data-search-empty hidden>No pages match that yet.</p>
+    <div class="search-foot" aria-hidden="true">
+      <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> move</span>
+      <span><kbd class="kbd">↵</kbd> open</span>
+      <span><kbd class="kbd">esc</kbd> close</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+---
+import Logo from "./Logo.astro";
+import { SITE } from "../site";
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const year = new Date().getFullYear();
+const cols = [
+  { label: "Product", links: [["Heura Studios", SITE.app], ["Asteria waitlist", SITE.asteria], ["Datasets", SITE.datasetsSite], ["Book a demo", SITE.demo]] },
+  { label: "Docs", links: [["Quickstart", "/quickstart/"], ["Agent mode", "/agents/overview/"], ["API reference", "/api/overview/"], ["Changelog", "/resources/changelog/"]] },
+  { label: "Company", links: [["heurastudios.com", SITE.home], ["Blog", SITE.blog], ["Support", "/resources/support/"], ["llms.txt", "/llms.txt"]] },
+  { label: "Legal", links: [["Terms of Service", SITE.terms], ["Privacy Policy", SITE.privacy]] },
+];
+---
+<footer class={`footer${compact ? " footer-compact" : ""}`}>
+  {!compact && (
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/"><Logo size={22} /><span class="brand-name">Heura Studios</span><span class="brand-docs">Docs</span></a>
+        <p class="footer-line">Build the new renaissance.</p>
+      </div>
+      <div class="footer-cols">
+        {cols.map((c) => (
+          <div class="footer-col">
+            <p class="footer-label">{c.label}</p>
+            <ul>{c.links.map(([label, url]) => <li><a href={url}>{label}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+  <div class="footer-bottom">
+    <span>© {year} Heura Studios</span>
+    <span class="footer-bottom-links">
+      <a href={SITE.terms}>Terms</a>
+      <a href={SITE.privacy}>Privacy</a>
+      <a href={SITE.repo}>Source</a>
+    </span>
+  </div>
+</footer>

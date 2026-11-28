@@ -1,0 +1,24 @@
+{
+  "name": "heurastudios-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Heura Studios documentation, served at docs.heurastudios.com",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "check": "node scripts/check.mjs",
+    "test": "npm run build && npm run check",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "4.3.14",
+    "@astrojs/sitemap": "3.7.6",
+    "@fontsource/roboto-mono": "5.3.0",
+    "astro": "5.18.2",
+    "pagefind": "1.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

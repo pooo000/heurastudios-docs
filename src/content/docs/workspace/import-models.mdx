@@ -1,0 +1,39 @@
+---
+title: Import open models
+description: Bring an open model from Hugging Face and teach, train and serve it like Heura Arche. Upload adapters you trained elsewhere.
+---
+
+<Plan />
+
+Heura Arche is one base among several. On Pro and Studio you can import an open model from Hugging Face and use it as a model's base: the Studio teaches it, trains LoRA versions on it and serves it like any other.
+
+## Import a model
+
+1. Open **Base models** and press **Import a model**.
+2. Paste the model's Hugging Face name, like `Qwen/Qwen3-4B`.
+3. Read the check: the model's size, what a download fetches and its license.
+4. Tick the license box, and import.
+
+The download shows in [Live events](/build/training-runs/) as it goes: waiting, checking, downloading, verifying, then ready.
+
+## What can be imported
+
+| Requirement | Detail |
+| --- | --- |
+| Publisher | Qwen, Microsoft, Hugging Face (SmolLM) or Meta (Llama) |
+| Access | Public and open to everyone |
+| Weights | `safetensors` |
+| Architecture | A text model with a chat format the trainer supports |
+| Size | About 4B parameters at most, with room on the server |
+
+Every license is shown in full before you import, and a person has to accept it: an agent can check an import, but can't accept a license.
+
+## Using an imported base
+
+Pick it as the base when you start a notebook. Imported bases bigger than Heura Arche take more credits per answer and per training row, in proportion to their size. LoRA downloads and runtime packages for imported bases are coming.
+
+An import can't be deleted while one of your models is built on it.
+
+## Upload an adapter
+
+If you've trained a LoRA elsewhere on a model's base, the owner can upload it as a new version of that model. The Studio checks it before it's used: a plain LoRA for text generation, trained on the same base, with module names and sizes that match, and nothing beyond LoRA. Uploaded versions are evaluated on the model's tests like any other, and a model keeps up to 20 of them.

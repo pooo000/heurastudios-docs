@@ -1,0 +1,36 @@
+---
+title: Notebooks
+description: One notebook per model. Its script, data, tests, runs and versions sit in one workspace, laid out like a Kaggle notebook.
+---
+
+A notebook is a model's home. It opens on the script in the middle, keeps the model's data and tests a click away, and shows every run as it happens in the console underneath. There is no separate project, dataset or experiment-tracking tool to wire up: the notebook is all of it.
+
+<NotebookAnatomy caption="A notebook mid-run: the script in the editor, the sidebar's counts and test cells, and the console showing round 2." />
+
+## The parts of a notebook
+
+1. **Top bar.** The model's name, its live version and base, and **Train → vN**, which starts the next run. The menu holds **Settings**, **Share**, **Open the pipeline** and **Delete**.
+2. **Tabs.** Everything you edit opens as a tab over the editor: `script.md`, **what it learns**, **examples**, **rules**, **files**, **fixes**, **tests**, **interview**, **settings** and **api**. Sound models add **clips**.
+3. **Script editor.** `script.md`, where you write who the model is. Each line is marked as it's read: identity, voice, rule or fact. See [Write the script](/build/script/).
+4. **Sidebar.** **Data** counts examples, fixes and files. **Tests** shows how many questions there are, how many are held out, and each version's results as pass and fail cells. **Output** lists the versions with **Download LoRA** and the API for your apps. **Session** shows the base model and starter data.
+5. **Console.** The **run** tab says what the current run is doing; the **log** tab shows every line it prints, live. See [Training runs](/build/training-runs/).
+
+**Chat** opens in a drawer from the right, so you can talk to the model without leaving the script.
+
+## Your notebooks
+
+The home page of the Studio lists every notebook you own or that's shared with you, like a Kaggle profile's Your Work: the name, the live version, the last run, the test score, the size of its LoRA and when it was updated.
+
+## Starting a notebook
+
+Press **New notebook**. The new notebook is the same layout before its first run: write the script, then either **Train v1** right away or **Save without training** to chat with it first. Every notebook starts with the tools it learns with already in its [pipeline](/workspace/pipeline/). To start from nothing, turn on **Start with an empty pipeline**, under advanced in Session.
+
+<Tip>
+Save without training first. The model already answers from its script, rules and examples as reference, so a few minutes of chat shows you what to fix before you spend a run on it.
+</Tip>
+
+## Arranging it your way
+
+Tabs drag like browser tabs, any tab can pop out into its own window over the page, and the console can be pulled up over the editor. Layouts are remembered per model in each browser. See [The notebook workspace](/workspace/notebook-workspace/).
+
+On a phone, the notebook is one column, with Script, Data, Tests, Output and Session in a row at the top.

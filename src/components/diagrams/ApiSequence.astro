@@ -1,0 +1,32 @@
+---
+import Figure from "../mdx/Figure.astro";
+import { DIAGRAMS } from "../../lib/diagrams";
+const { caption } = Astro.props;
+const lanes: [number, string][] = [[100, "Your app"], [380, "Heura Studios /v1"], [660, "Live version"]];
+---
+<Figure caption={caption}>
+  <svg class="dg" viewBox="0 0 760 262" role="img" aria-label={DIAGRAMS.ApiSequence}>
+    <defs>
+      <marker id="api-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M0 1 9 5 0 9z" class="head" />
+      </marker>
+    </defs>
+    {lanes.map(([lx, name], i) => (
+      <g>
+        <rect class={i === 2 ? "box box-ink" : "box"} x={lx - 80} y="12" width="160" height="36" rx="10" />
+        <text class={i === 2 ? "b on-ink" : "b"} x={lx} y="35" text-anchor="middle">{name}</text>
+        <line class="lifeline" x1={lx} y1="48" x2={lx} y2="252" />
+      </g>
+    ))}
+    <text class="small" x="240" y="82" text-anchor="middle">POST /v1/chat/completions</text>
+    <path class="wire" d="M100 92 H378" marker-end="url(#api-a)" />
+    <text class="small muted" x="240" y="108" text-anchor="middle">Bearer key, model = model id</text>
+    <text class="small muted" x="390" y="132">checks key, plan, limits, credits</text>
+    <text class="small" x="520" y="158" text-anchor="middle">question + script, rules, context</text>
+    <path class="wire" d="M380 168 H658" marker-end="url(#api-a)" />
+    <text class="small" x="520" y="194" text-anchor="middle">answer, token by token</text>
+    <path class="wire dash" d="M660 204 H382" marker-end="url(#api-a)" />
+    <text class="small" x="240" y="228" text-anchor="middle">chat.completion (OpenAI format)</text>
+    <path class="wire dash" d="M380 238 H102" marker-end="url(#api-a)" />
+  </svg>
+</Figure>

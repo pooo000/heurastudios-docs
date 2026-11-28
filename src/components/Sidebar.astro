@@ -1,0 +1,48 @@
+---
+// The left column: search, the two standing actions (Arga-style), then the active tab's groups. On a phone it's a
+// drawer that also carries the tab switcher, since the top bar hides its sections there.
+import { getCollection } from "astro:content";
+import Icon from "./Icon.astro";
+import { TABS, href } from "../nav";
+import { SITE } from "../site";
+
+interface Props { tabId: string; current: string }
+const { tabId, current } = Astro.props;
+const tab = TABS.find((t) => t.id === tabId) ?? TABS[0];
+const docs = await getCollection("docs");
+const titles = Object.fromEntries(docs.map((d) => [d.id, d.data.sidebarTitle ?? d.data.title]));
+---
+<aside class="sidebar" id="sidebar" data-sidebar>
+  <div class="side-inner">
+    <button class="side-search" type="button" data-search-open>
+      <Icon name="search" size={14} />
+      <span>Search</span>
+      <kbd class="kbd" data-kbd-mod>⌘K</kbd>
+    </button>
+
+    <div class="side-tabs" aria-label="Sections">
+      {TABS.map((t) => (
+        <a href={href(t.groups[0].items[0])} aria-current={t.id === tab.id ? "true" : undefined}>{t.label}</a>
+      ))}
+    </div>
+
+    <div class="side-anchors">
+      <a class="side-anchor" href={SITE.demo}><span class="anchor-ico"><Icon name="calendar" size={14} /></span>Book a demo</a>
+      <a class="side-anchor" href={SITE.app}><span class="anchor-ico"><Icon name="arrow-up-right" size={14} /></span>Open the Studio</a>
+    </div>
+
+    <nav aria-label={`${tab.label} pages`}>
+      {tab.groups.map((g) => (
+        <div class="side-group">
+          <p class="side-label">{g.label}</p>
+          <ul>
+            {g.items.map((id) => (
+              <li><a href={href(id)} aria-current={id === current ? "page" : undefined}>{titles[id] ?? id}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  </div>
+</aside>
+<div class="scrim" data-menu-scrim hidden></div>

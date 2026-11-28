@@ -1,0 +1,36 @@
+---
+title: Connections and outside engines
+sidebarTitle: Connections
+description: Answer with Claude, GPT, Gemini or your own model server, compare them on your tests, and fine-tune GPT on OpenAI.
+---
+
+<Plan />
+
+A model doesn't have to answer with Heura Arche. With a **connection**, it can answer with Claude, GPT, Gemini or a model server you run, while everything else in the Studio works the same: data, chat, tests, the website agent and the endpoint.
+
+## Add a connection
+
+1. Open **Connections** and add one with your own API key, or **Your own model** with its server's address.
+2. In the model's **settings**, pick it under **Engine**.
+
+The provider bills your account with them for what the model uses; those answers don't use Heura Studios credits.
+
+**Your own model** works with any server that speaks the OpenAI format, such as Ollama, LM Studio or vLLM.
+
+## What goes to the provider
+
+With each answer, the provider receives the question and the chat so far, the parts of the model's files that match, its rules, up to 3 examples, and its name and voice. Never whole files, other models, your account's details or other chats. The **Privacy** page shows every call.
+
+## Keys
+
+Connection keys are stored encrypted, and nobody at Heura Studios can see them. Like any hosted service, the server decrypts a key in memory to make each call. To keep everything on Heura Studios' servers, use Heura Arche, or turn on **Keep everything on this server** in Privacy, which stops every outside call.
+
+## Compare engines
+
+On the tests tab, **Compare engines** runs your test set on another engine without changing the model's readiness score. It's the fastest way to see how a trained Heura Arche version stands against a frontier model on your exact task.
+
+## Training with outside engines
+
+- **GPT** can be fine-tuned on OpenAI from Train, in your OpenAI account, on the Studio plan. OpenAI bills the training to you. It trains on your examples and fixes, two rows each, without the replay mix.
+- **Claude and Gemini** can't be trained from here, but they use everything you teach them on every answer.
+- **Training in Heura Studios** always builds a Heura Arche version, and never trains on answers an outside engine wrote.

@@ -1,0 +1,40 @@
+---
+title: Glossary
+description: Every term in Heura Studios, one line each.
+---
+
+| Term | Meaning |
+| --- | --- |
+| **Accuracy** | The share of test questions a version passes. One of the six specs. |
+| **Agent key** | A key that lets an AI agent work in your Studio through Agent mode. Starts with `hs_agent_`. |
+| **Agent mode** | Coding agents operating the Studio over MCP or plain HTTP, under the same rules as the pages. |
+| **API key** | A model's own key for the OpenAI-compatible endpoint. Starts with `hs_`. |
+| **Base model** | What every version starts from, and what answers before any training. Heura Arche by default. |
+| **Canvas** | Where a model's pipeline is drawn: its tools and the wires between them. |
+| **Checkpoint** | What a training round makes. The run saves the done or best one as a version. |
+| **Credits** | The unit that meters usage: answers the model writes and rows a run studies. |
+| **Data** | What your team knows that the model uses: files, rules, examples, fixes and interviews. |
+| **Deploy** | The tool that serves the live version: the endpoint, the website agent and export. |
+| **Endpoint** | The address your apps send questions to, in OpenAI's format. |
+| **Example** | A question paired with the exact answer you want. |
+| **Files** | Documents the model looks things up in when it answers. |
+| **Fix** | An answer from chat you marked good or corrected. It counts as an example. |
+| **Fixed and broke** | Test questions a new version passes that the live one failed, and the other way round. |
+| **Held out** | A test question no example asks. The release gate decides on these, so passing them shows learning, not memory. |
+| **Heura Arche** | The 2B base model every notebook starts from. |
+| **Lesson** | An example or fix a run trains on. |
+| **Live** | The version that answers everywhere: chat, the website agent and the endpoint. |
+| **Live events** | Everything running for your account right now, from the status bar. |
+| **LoRA** | A small set of weights trained on top of a base model, instead of changing all of it. Every version is one. |
+| **Notebook** | A model's workspace: its script, data, tests, runs and versions. |
+| **Pipeline** | The advanced view of a model: its tools and the wires between them. |
+| **Release gate** | Decides whether a new version goes live: unless it broke more held-out tests than it fixed. |
+| **Replay mix** | 52 general rows every run trains on too, so the model keeps what it knew. |
+| **Round** | One pass of a run: training, then the lesson check and the tests. |
+| **Rule** | A fact or instruction every answer follows. |
+| **Run** | One training: eval before, rounds of training and checks, then the gate. |
+| **Script** | `script.md`: who the model is, in your own words. |
+| **Six specs** | Accuracy, held-out accuracy, lesson recall, paraphrase robustness, constraint adherence and non-regression. |
+| **Test question** | A question with what a passing answer must and must not include. |
+| **Version** | A saved, numbered LoRA: v1, v2, v3. Version 0 is the base model. |
+| **Wire** | What carries one tool's output into another. Unplug one and the model behaves differently. |

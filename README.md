@@ -44,9 +44,13 @@ Use them in any page without importing:
 | `<Endpoint method path />` | An API endpoint |
 | `<Params title>` + `<Param name type required default>` | Request and response fields |
 | `<Plan on="Pro and Studio" />` | Which plans a feature is on (names only, never prices) |
+| `<Kind of="rule">You never guess.</Kind>` | A script example in its kind's color (`identity`, `voice`, `rule`, `fact`) |
 | `<PostTrainingLoop />`, `<Architecture />`, `<TeachVsTrain />`, `<TrainingRun />`, `<RowMix />`, `<ReleaseGate />`, `<NotebookAnatomy />`, `<SoundPipeline />`, `<AgentMode />`, `<ApiSequence />`, `<ShipOptions />` | Diagrams (`caption="..."` optional); each one's text description is in `src/lib/diagrams.ts` |
 
 A code fence can carry a title: ` ```python title="train.py" `.
+
+A script goes in a ` ```script title="script.md" ` fence: each line takes its kind's color, the way the Studio's
+editor marks it (`src/lib/script-lang.mjs`; `npm run check` tests it against the Studio's own verdicts).
 
 ## House rules
 

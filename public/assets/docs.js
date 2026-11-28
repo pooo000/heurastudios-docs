@@ -43,7 +43,7 @@
   // ---- code frames: a header with the title or language, and Copy
   var LANGS = { python: "Python", py: "Python", ts: "TypeScript", typescript: "TypeScript", js: "JavaScript",
     javascript: "JavaScript", bash: "Shell", sh: "Shell", shell: "Shell", zsh: "Shell", json: "JSON", jsonc: "JSON",
-    md: "Markdown", markdown: "Markdown", csv: "CSV", http: "HTTP", sql: "SQL", yaml: "YAML", yml: "YAML",
+    script: "script.md", md: "Markdown", markdown: "Markdown", csv: "CSV", http: "HTTP", sql: "SQL", yaml: "YAML", yml: "YAML",
     toml: "TOML", html: "HTML", text: "", plaintext: "", txt: "" };
   function langOf(pre) {
     var l = (pre.getAttribute("data-language") || "").toLowerCase();

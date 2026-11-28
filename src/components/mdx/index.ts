@@ -12,6 +12,7 @@ import Endpoint from "./Endpoint.astro";
 import Params from "./Params.astro";
 import Param from "./Param.astro";
 import Plan from "./Plan.astro";
+import Kind from "./Kind.astro";
 import PostTrainingLoop from "../diagrams/PostTrainingLoop.astro";
 import Architecture from "../diagrams/Architecture.astro";
 import TeachVsTrain from "../diagrams/TeachVsTrain.astro";
@@ -25,7 +26,7 @@ import ApiSequence from "../diagrams/ApiSequence.astro";
 import ShipOptions from "../diagrams/ShipOptions.astro";
 
 export const components = {
-  Note, Tip, Warning, Cards, Card, Steps, Step, Tabs, Tab, Endpoint, Params, Param, Plan,
+  Note, Tip, Warning, Cards, Card, Steps, Step, Tabs, Tab, Endpoint, Params, Param, Plan, Kind,
   PostTrainingLoop, Architecture, TeachVsTrain, TrainingRun, RowMix, ReleaseGate, NotebookAnatomy,
   SoundPipeline, AgentMode, ApiSequence, ShipOptions,
 };

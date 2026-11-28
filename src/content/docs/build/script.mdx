@@ -5,7 +5,7 @@ description: script.md defines who the model is, in plain language. The Studio r
 
 The script is a model's specification, written the way you'd brief a new colleague: in your own words, speaking to the model. It lives in `script.md`, the first tab of every notebook.
 
-```md title="script.md"
+```script title="script.md"
 Your name is Ledger.
 You were made by our analytics team to answer questions about our data with exact numbers.
 You sound like a careful analyst: calm, precise, short sentences, no hype.
@@ -24,10 +24,10 @@ The script is compiled the same way every time, with nothing rewritten and nothi
 
 | Kind | What it sets | Example |
 | --- | --- | --- |
-| **Identity** | The name, what it goes by, who made it, what it's for | `Your name is Ledger.` |
-| **Voice** | How it sounds | `You sound like a careful analyst: calm, precise.` |
-| **Rule** | An instruction every answer follows | `You never round unless asked.` |
-| **Fact** | Anything else it should know | `Our fiscal year starts in February.` |
+| **Identity** | The name, what it goes by, who made it, what it's for | <Kind of="identity">Your name is Ledger.</Kind> |
+| **Voice** | How it sounds | <Kind of="voice">You sound like a careful analyst: calm, precise.</Kind> |
+| **Rule** | An instruction every answer follows | <Kind of="rule">You never round unless asked.</Kind> |
+| **Fact** | Anything else it should know | <Kind of="fact">Our fiscal year starts in February.</Kind> |
 
 From those, the Studio builds the model's name, company, purpose and voice; the rules and facts its brief carries on every answer; a few examples of it saying who it is; and eval prompts that check it. The whole script also goes in as a file, so nothing is dropped.
 

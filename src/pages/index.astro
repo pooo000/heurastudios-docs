@@ -6,6 +6,7 @@ import Icon from "../components/Icon.astro";
 import Tabs from "../components/mdx/Tabs.astro";
 import Tab from "../components/mdx/Tab.astro";
 import { heuraLight, heuraDark } from "../lib/shiki-themes.mjs";
+import { scriptLang } from "../lib/script-lang.mjs";
 import { SITE } from "../site";
 
 const themes = { light: heuraLight, dark: heuraDark };
@@ -80,7 +81,7 @@ const journey = [
         </div>
         <div class="hero-code">
           <Tabs>
-            <Tab title="script.md"><Code code={script} lang="md" themes={themes} defaultColor={false} /></Tab>
+            <Tab title="script.md"><Code code={script} lang={scriptLang} themes={themes} defaultColor={false} /></Tab>
             <Tab title="Python"><Code code={python} lang="python" themes={themes} defaultColor={false} /></Tab>
             <Tab title="TypeScript"><Code code={ts} lang="ts" themes={themes} defaultColor={false} /></Tab>
             <Tab title="cURL"><Code code={curl} lang="bash" themes={themes} defaultColor={false} /></Tab>

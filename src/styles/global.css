@@ -219,11 +219,14 @@ img, svg { display: block; }
 .prose tbody td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prose tbody tr:last-child td { border-bottom: 0; }
 .prose td code { white-space: nowrap; }
+/* <Kind>: a script example in its kind's color, the same as script.md's lines (scriptKinds in shiki-themes.mjs) */
+.prose code.kind { color: var(--kind-light); }
+:root[data-theme="dark"] .prose code.kind { color: var(--kind-dark); }
 .prose dl { margin: 0 0 16px; }
 .prose dt { font-weight: 700; }
 .prose dd { margin: 0 0 12px; color: var(--ink-2); }
 
-/* code blocks: Shiki's dual monochrome themes (shiki-themes.mjs), framed by assets/docs.js */
+/* code blocks: Shiki's dual themes, Rosé Pine Dawn and Rosé Pine (shiki-themes.mjs), framed by assets/docs.js */
 .astro-code, .astro-code span { color: var(--shiki-light); font-style: var(--shiki-light-font-style); font-weight: var(--shiki-light-font-weight); }
 :root[data-theme="dark"] .astro-code, :root[data-theme="dark"] .astro-code span {
   color: var(--shiki-dark); font-style: var(--shiki-dark-font-style); font-weight: var(--shiki-dark-font-weight);
@@ -519,6 +522,6 @@ a.card:hover { border-color: var(--ink-3); background: var(--hover); }
 }
 
 /* scripts and plain text wrap instead of scrolling: they're read, not copied column by column */
-pre.astro-code:is([data-language="md"], [data-language="markdown"], [data-language="text"], [data-language="plaintext"]) {
+pre.astro-code:is([data-language="script"], [data-language="md"], [data-language="markdown"], [data-language="text"], [data-language="plaintext"]) {
   white-space: pre-wrap; overflow-wrap: anywhere;
 }

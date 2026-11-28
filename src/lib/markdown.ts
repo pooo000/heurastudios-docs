@@ -45,6 +45,9 @@ export function toMarkdown(body: string): string {
   // tabs
   md = md.replace(/<Tabs>|<\/Tabs>|<\/Tab>/g, "");
   md = md.replace(/<Tab\s([^>]*)>/g, (_m, attrs) => `**${attr(attrs, "title") ?? ""}**\n`);
+  // script examples, and script blocks (a script is Markdown to everything outside these docs)
+  md = md.replace(/<Kind\s[^>]*>([\s\S]*?)<\/Kind>/g, (_m, inner) => `\`${inner.trim()}\``);
+  md = md.replace(/^(\s*)```script\b/gm, "$1```md");
   // api
   md = md.replace(/<Endpoint\s([^>]*)\/>/g, (_m, attrs) => `\`${attr(attrs, "method")} https://app.heurastudios.com${attr(attrs, "path")}\``);
   md = md.replace(/<Params(\s[^>]*)?>/g, (_m, attrs = "") => {

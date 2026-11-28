@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
-    "check": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs && node scripts/script-lang.test.mjs",
     "test": "npm run build && npm run check",
     "preview": "astro preview"
   },
@@ -20,5 +20,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "shiki": "3.23.0"
   }
 }

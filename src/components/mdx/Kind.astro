@@ -1,0 +1,12 @@
+---
+// A script example in its kind's color, the color script.md gives that kind of line:
+//   <Kind of="rule">You never round unless asked.</Kind>
+import { scriptKinds } from "../../lib/shiki-themes.mjs";
+
+interface Props {
+  of: "identity" | "voice" | "rule" | "fact";
+}
+const { of } = Astro.props;
+if (!(of in scriptKinds.light)) throw new Error(`<Kind of="${of}">: the kinds are ${Object.keys(scriptKinds.light).join(", ")}`);
+---
+<code class="kind" style={`--kind-light: ${scriptKinds.light[of]}; --kind-dark: ${scriptKinds.dark[of]}`}><slot /></code>

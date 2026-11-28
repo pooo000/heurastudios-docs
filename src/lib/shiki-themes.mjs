@@ -2,7 +2,8 @@
 // Rosé Pine's gold and Dawn's rose are left out (no orange in Heura's design), and the light colors are darkened
 // where Dawn's own would fall under 4.5:1 contrast on the code background.
 //   keywords: pine   strings: foam   functions: iris   numbers, constants and types: love   punctuation: subtle
-const theme = (name, type, c) => ({
+// script.md (script-lang.mjs) colors each line by its kind instead: see scriptKinds below.
+const theme = (name, type, c, k) => ({
   name,
   type,
   colors: { "editor.background": c.bg, "editor.foreground": c.text },
@@ -31,11 +32,15 @@ const theme = (name, type, c) => ({
     { scope: ["markup.heading", "entity.name.section", "markup.heading punctuation.definition.heading"], settings: { foreground: c.pine, fontStyle: "bold" } },
     { scope: ["markup.bold"], settings: { fontStyle: "bold" } },
     { scope: ["markup.italic"], settings: { fontStyle: "italic" } },
+    { scope: ["kind.identity"], settings: { foreground: k.identity } },
+    { scope: ["kind.voice"], settings: { foreground: k.voice } },
+    { scope: ["kind.rule"], settings: { foreground: k.rule } },
+    { scope: ["kind.fact"], settings: { foreground: k.fact } },
   ],
 });
 
 // Rosé Pine Dawn, darkened to 4.5:1 or more on #f7f7f7 where needed
-export const heuraLight = theme("heura-rose-pine-dawn", "light", {
+const dawn = {
   bg: "#f7f7f7",
   text: "#575279",
   subtle: "#797593",
@@ -44,10 +49,10 @@ export const heuraLight = theme("heura-rose-pine-dawn", "light", {
   foam: "#377680",
   iris: "#7d6798",
   love: "#a2566c",
-});
+};
 
 // Rosé Pine (its brighter Moon pine, for contrast on the black page)
-export const heuraDark = theme("heura-rose-pine", "dark", {
+const main = {
   bg: "#0d0d0d",
   text: "#e0def4",
   subtle: "#908caa",
@@ -56,7 +61,18 @@ export const heuraDark = theme("heura-rose-pine", "dark", {
   foam: "#9ccfd8",
   iris: "#c4a7e7",
   love: "#eb6f92",
-});
+};
+
+// The kinds of a script line, as the Studio's editor colors them: who it is in iris, a rule in pine (foam when dark).
+// The Studio's voice is rose and its facts gold when dark; both read orange, so voice takes love, and a fact keeps the
+// plain text color (Dawn has no fourth color left that isn't orange). The Kind component colors examples the same way.
+export const scriptKinds = {
+  light: { identity: dawn.iris, voice: dawn.love, rule: dawn.pine, fact: dawn.text },
+  dark: { identity: main.iris, voice: main.love, rule: main.foam, fact: main.text },
+};
+
+export const heuraLight = theme("heura-rose-pine-dawn", "light", dawn, scriptKinds.light);
+export const heuraDark = theme("heura-rose-pine", "dark", main, scriptKinds.dark);
 
 // A fence's meta can name the block: ```python title="train.py"
 export const codeTitle = {

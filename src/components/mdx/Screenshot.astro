@@ -1,0 +1,27 @@
+---
+// A screenshot of the Studio in the reader's theme, opening full size in a new tab:
+//   <Screenshot name="pipeline" alt="What the picture shows" caption="Optional line under it." />
+// The files are public/screens/<name>-light.webp and <name>-dark.webp, taken at twice their size by
+// scripts/screens/capture.py, which also writes their sizes to src/data/screens.json.
+import screens from "../../data/screens.json";
+
+interface Props {
+  name: string;
+  alt: string;
+  caption?: string;
+}
+const { name, alt, caption } = Astro.props;
+const size = (screens as Record<string, { width: number; height: number }>)[name];
+if (!size) throw new Error(`<Screenshot name="${name}">: no such shot in src/data/screens.json`);
+if (!alt || !alt.trim()) throw new Error(`<Screenshot name="${name}">: alt text is required`);
+const width = Math.round(size.width / 2);
+const height = Math.round(size.height / 2);
+---
+<figure class="shot">
+  {["light", "dark"].map((theme) => (
+    <a class={`shot-${theme}`} href={`/screens/${name}-${theme}.webp`} target="_blank" rel="noopener">
+      <img src={`/screens/${name}-${theme}.webp`} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+    </a>
+  ))}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

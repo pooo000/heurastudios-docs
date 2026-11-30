@@ -7,6 +7,8 @@ Every model has a pipeline underneath: the tools it's built from and what each o
 
 The canvas reads left to right: your team's knowledge comes in on the left, runs train and check new versions in the middle, and the release side decides what's live and serves it. While a run goes, the nodes and wires each step uses light up.
 
+<Screenshot name="pipeline" alt="Quarry's pipeline: data.md, train.md, gate.md, deploy.md and playground.md, with their small nodes and wires." caption="Quarry's pipeline. Data flows down into train.md, through the gate, out to deploy.md, and fixes loop back from playground.md." />
+
 ## The tools
 
 | Group | Tool | What it does |
@@ -25,6 +27,8 @@ The canvas reads left to right: your team's knowledge comes in on the left, runs
 | | Playground | Where you ask it questions and mark answers. |
 
 Tools marked owner are changed only by the model's owner; teammates work in the rest.
+
+<Screenshot name="pipeline-train" alt="The pipeline with train.md open: from Heura Arche 0.43, train on examples and fixes, score on tests, then gate." caption="Clicking a node opens its file. train.md says what a run starts from, trains on and is scored on." />
 
 ## Wires
 

@@ -26,9 +26,13 @@ Who are our five biggest customers this year?,"SELECT customer_id, sum(total) AS
 
 A row missing its question or answer, or over a limit, is skipped and counted; the rest are imported. To start from a ready-made set, see [Datasets](/build/datasets/).
 
+<Screenshot name="examples" alt="The examples tab: a form to add one, Import CSV, and Quarry's examples with their status." caption="Each example shows whether it's live and which version trained it in." />
+
 ## Fixes
 
 In chat, every answer has **Keep** and **Fix**. Keep saves a right answer as a lesson; Fix lets you write the right answer, and saves that. Fixes appear in the **fixes** tab with where they came from, and count as examples in training. See [Chat, keep and fix](/build/chat/).
+
+<Screenshot name="fixes" alt="The fixes tab: one fix, the corrected revenue query, live and trained in v2." caption="A fix made in chat, trained in by v2." />
 
 Fixing is the fastest way to improve a model: you see the mistake in context, correct it once, and it's reference on the next answer and a lesson in the next run.
 

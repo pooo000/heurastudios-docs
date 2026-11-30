@@ -25,11 +25,15 @@ This walkthrough builds **Quarry**, a model that turns questions about a store's
     ```
 
     See [Write the script](/build/script/) for what each kind of line does.
+
+    <Screenshot name="new-notebook" alt="New notebook with Quarry's script typed in. Each line is marked id, voice, rule or fact." caption="New notebook reads the script as you type and marks each line with its kind." />
   </Step>
   <Step title="Add examples">
     Examples are questions paired with the exact answer you want. Open the **examples** tab and add them one by one, or import a two-column CSV (`question,answer`). For Quarry, start from the **Write SQL from plain English** set in the [Datasets](/build/datasets/) library and add 20 to 30 rows in your own schema.
 
     A run needs at least 5 examples and fixes to train.
+
+    <Screenshot name="examples" alt="The examples tab: a form to add one, Import CSV, and Quarry's examples with their status." caption="Each example shows whether it's live and which version trained it in." />
   </Step>
   <Step title="Write tests">
     Open **tests** and add the questions people will actually ask, each with what a passing answer must include and must not include.
@@ -47,12 +51,18 @@ This walkthrough builds **Quarry**, a model that turns questions about a store's
   </Step>
   <Step title="Train">
     Press **Train → v1**. The run answers your tests first, trains LoRA rounds on Heura Arche, checks every lesson after each round, and answers the tests again. Watch it live in the console's **log** tab. When it ends, Tests shows the score before and after, question by question.
+
+    <Screenshot name="run" alt="The console during v1's run: round 1 of 3, the step, the loss, a progress bar with the time left, and Stop after this round." caption="The console's run tab while v1 trains." />
   </Step>
   <Step title="Fix and train again">
     Ask it more in Chat, fix what it gets wrong, and press **Train → v2**. The new version goes live only if it fixed at least as many held-out tests as it broke. Otherwise v1 stays live and v2 waits in Output.
+
+    <Screenshot name="release" alt="The console after v2's run: v2 is live, tests 15 of 15, fixed 1 and broke 0 on the held-out tests, every lesson right in round 1." caption="v2 fixed a held-out test and broke none, so the release gate made it live." />
   </Step>
   <Step title="Ship it">
     Call it from your apps through the [OpenAI-compatible API](/ship/api-endpoint/), put it on your website with [one script tag](/ship/website-agent/), or open **Output** and press **Download LoRA** to take the adapter with you.
+
+    <Screenshot name="api" alt="The api tab: the base URL, the model id, the API key and a Python example." caption="The api tab has everything an OpenAI client needs." />
   </Step>
 </Steps>
 

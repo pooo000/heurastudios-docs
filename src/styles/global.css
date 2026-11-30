@@ -321,6 +321,20 @@ a.card:hover { border-color: var(--ink-3); background: var(--hover); }
 .figure { margin: 28px 0 32px; }
 .figure-scroll { overflow-x: auto; padding: 20px 16px 16px; border: 1px solid var(--line); border-radius: 14px; scrollbar-width: thin; }
 .figure figcaption { margin-top: 10px; font-size: 12px; line-height: 1.6; color: var(--ink-3); text-align: center; text-wrap: balance; }
+/* <Screenshot>: the Studio in the reader's theme (scripts/screens/capture.py takes both); a click opens it full size */
+.shot { margin: 28px 0 32px; }
+.prose .shot a { width: fit-content; max-width: 100%; margin: 0 auto; border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; text-decoration: none; }
+.shot img { display: block; max-width: 100%; height: auto; }
+.prose .shot .shot-light { display: block; }
+.prose .shot .shot-dark { display: none; }
+:root[data-theme="dark"] .prose .shot .shot-light { display: none; }
+:root[data-theme="dark"] .prose .shot .shot-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .prose .shot .shot-light { display: none; }
+  :root:not([data-theme]) .prose .shot .shot-dark { display: block; }
+}
+.shot figcaption { margin-top: 10px; font-size: 12px; line-height: 1.6; color: var(--ink-3); text-align: center; text-wrap: balance; }
 .dg { width: 100%; min-width: 600px; height: auto; overflow: visible; }
 .dg text { font-family: var(--mono); font-size: 12.5px; fill: var(--ink); letter-spacing: -.02em; word-spacing: -.1em; }
 .dg .small { font-size: 11px; }

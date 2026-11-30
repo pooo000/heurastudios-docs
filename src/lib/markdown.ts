@@ -61,6 +61,11 @@ export function toMarkdown(body: string): string {
     return `- \`${attr(attrs, "name")}\` (${bits}${def ? `, default \`${def}\`` : ""}): ${inner.trim().replace(/\s*\n\s*/g, " ")}`;
   });
   md = md.replace(/<Plan(\s[^>]*)?\/>/g, (_m, attrs = "") => `*Available on ${(attrs && attr(attrs, "on")) || "Pro and Studio"} plans.*`);
+  // screenshots: the light one, linked, with its caption
+  md = md.replace(/<Screenshot\s([^>]*)\/>/g, (_m, attrs) => {
+    const caption = attr(attrs, "caption");
+    return `![${attr(attrs, "alt") ?? ""}](${absolute(`/screens/${attr(attrs, "name")}-light.webp`)})${caption ? `\n\n*${caption}*` : ""}`;
+  });
   // diagrams
   md = md.replace(/<([A-Z][A-Za-z]+)((?:\s[^>]*)?)\/>/g, (m, name, attrs) => {
     if (!DIAGRAMS[name]) return m;

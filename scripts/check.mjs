@@ -3,7 +3,8 @@
 //  2. every internal link and #anchor resolves;
 //  3. every page has a title and a description;
 //  4. the house rules hold: no emoji, no "Try it", no prices, no old company name, no "no-code";
-//  5. llms.txt lists every page, and the search index exists.
+//  5. llms.txt lists every page, and the search index exists;
+//  6. every screenshot shows, in both themes, with alt text, and no screenshot file goes unused.
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 
@@ -98,8 +99,29 @@ if (!existsSync(join(DIST, "llms-full.txt"))) fail("no llms-full.txt");
 if (!existsSync(join(DIST, "pagefind", "pagefind.js"))) fail("no search index (run pagefind after the build)");
 if (!existsSync(join(DIST, "CNAME"))) fail("no CNAME");
 
+// 6. screenshots
+const shown = new Set();
+for (const file of html) {
+  const page = readFileSync(file, "utf8");
+  for (const fig of page.matchAll(/<figure class="shot">([\s\S]*?)<\/figure>/g)) {
+    const imgs = [...fig[1].matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+    const themes = imgs.map((tag) => (tag.match(/src="\/screens\/[^"]+-(light|dark)\.webp"/) || [])[1]).sort().join();
+    if (themes !== "dark,light") fail(`${file.slice(DIST.length)}: a screenshot without both themes`);
+    for (const tag of imgs) {
+      const src = (tag.match(/src="([^"]+)"/) || [])[1] || "";
+      shown.add(src);
+      if (!existsSync(join(DIST, src))) fail(`${file.slice(DIST.length)}: ${src} doesn't exist`);
+      if (!/\balt="[^"]+"/.test(tag)) fail(`${file.slice(DIST.length)}: ${src} has no alt text`);
+    }
+  }
+}
+const screensDir = join(DIST, "screens");
+for (const f of existsSync(screensDir) ? readdirSync(screensDir) : []) {
+  if (!shown.has(`/screens/${f}`)) fail(`screens/${f} isn't on any page`);
+}
+
 if (problems.length) {
   console.error(`check: ${problems.length} problem(s)\n` + problems.map((p) => `  - ${p}`).join("\n"));
   process.exit(1);
 }
-console.log(`check: OK (${ids.length} pages, ${html.length} HTML files, ${text.length} text files)`);
+console.log(`check: OK (${ids.length} pages, ${html.length} HTML files, ${text.length} text files, ${shown.size} screenshots)`);

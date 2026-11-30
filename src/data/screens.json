@@ -1,0 +1,106 @@
+{
+  "agent-mode": {
+    "width": 1600,
+    "height": 1000
+  },
+  "api": {
+    "width": 1600,
+    "height": 1004
+  },
+  "base-models": {
+    "width": 1600,
+    "height": 1000
+  },
+  "chat": {
+    "width": 1600,
+    "height": 1000
+  },
+  "connections": {
+    "width": 1600,
+    "height": 1000
+  },
+  "datasets": {
+    "width": 1600,
+    "height": 1000
+  },
+  "examples": {
+    "width": 1600,
+    "height": 1117
+  },
+  "fixes": {
+    "width": 1600,
+    "height": 511
+  },
+  "learns": {
+    "width": 1600,
+    "height": 800
+  },
+  "live-events": {
+    "width": 1600,
+    "height": 1000
+  },
+  "new-notebook": {
+    "width": 1600,
+    "height": 1000
+  },
+  "notebook": {
+    "width": 1600,
+    "height": 1000
+  },
+  "notebooks": {
+    "width": 1600,
+    "height": 1000
+  },
+  "output": {
+    "width": 678,
+    "height": 520
+  },
+  "palette": {
+    "width": 1600,
+    "height": 1000
+  },
+  "pipeline": {
+    "width": 1600,
+    "height": 1000
+  },
+  "pipeline-gate": {
+    "width": 1600,
+    "height": 1000
+  },
+  "pipeline-train": {
+    "width": 1600,
+    "height": 1000
+  },
+  "release": {
+    "width": 1600,
+    "height": 471
+  },
+  "rules": {
+    "width": 1600,
+    "height": 1117
+  },
+  "run": {
+    "width": 1600,
+    "height": 471
+  },
+  "run-log": {
+    "width": 1600,
+    "height": 471
+  },
+  "script-editor": {
+    "width": 1600,
+    "height": 402
+  },
+  "tests": {
+    "width": 1600,
+    "height": 1000
+  },
+  "training": {
+    "width": 1600,
+    "height": 1000
+  },
+  "website": {
+    "width": 1600,
+    "height": 1000
+  }
+}

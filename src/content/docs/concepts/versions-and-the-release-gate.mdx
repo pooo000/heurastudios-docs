@@ -27,9 +27,13 @@ A version that doesn't pass the gate is **held back**: it stays in the gate's li
 
 The owner can switch the live version to any earlier or held-back version at any time. The switch is immediate everywhere the model answers. Rolling back is the same action, pointed at an older version.
 
+<Screenshot name="output" alt="The Output section: v2 live, v1 and v0 not live, each with Make live, Download LoRA and Logs." caption="Output lists every version. Make live promotes one, or rolls back to it." />
+
 ## Turning the gate off
 
 The gate is a tool in the model's [pipeline](/workspace/pipeline/). With it unplugged from Train, runs still train and save versions, but nothing goes live by itself: the owner promotes each version by hand.
+
+<Screenshot name="pipeline-gate" alt="The pipeline with gate.md open: release when fixed is at least broke, then deploy." caption="The release gate is gate.md in the pipeline: it releases a version when it fixed at least as many tests as it broke." />
 
 ## What gets measured
 

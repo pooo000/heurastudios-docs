@@ -2,7 +2,7 @@
 //  1. every page in the navigation is built, with its Markdown copy, and no page is left out of the navigation;
 //  2. every internal link and #anchor resolves;
 //  3. every page has a title and a description;
-//  4. the house rules hold: no emoji, no "Try it", no prices, no old company name, no "no-code";
+//  4. the house rules hold: no emoji, no "Try it", no prices, no old company name (Ostravanne, Heura Studios), no "no-code";
 //  5. llms.txt lists every page, and the search index exists;
 //  6. every screenshot shows, in both themes, with alt text, and no screenshot file goes unused.
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
@@ -78,6 +78,9 @@ const RULES = [
   [/\btry it\b/i, "a \"Try it\" label"],
   [/(?:US)?\$\s?\d|\bUSD\b|\d\s?(?:dollars|cents)\b/i, "a price"],
   [/ostravanne|ostrevanne|ostervanne/i, "the old company name"],
+  [/heura[\s\u00a0]+studios?\b/i, "the old name (now Corantic)"],
+  [/\bheura-studios\b(?!-demo)/i, "the old MCP name (now corantic)"],
+  [/docs\.heurastudios\.com|(?<![\w@.-])heurastudios\.com/i, "the old site's address (now corantic.com)"],
   [/\bno[- ]code\b/i, "\"no-code\""],
 ];
 for (const file of text) {
@@ -94,7 +97,7 @@ for (const file of text) {
 // 5. llms.txt and search
 const llms = existsSync(join(DIST, "llms.txt")) ? readFileSync(join(DIST, "llms.txt"), "utf8") : "";
 if (!llms) fail("no llms.txt");
-for (const id of ids) if (!llms.includes(`https://docs.heurastudios.com/${id}.md`)) fail(`llms.txt doesn't list ${id}`);
+for (const id of ids) if (!llms.includes(`https://docs.corantic.com/${id}.md`)) fail(`llms.txt doesn't list ${id}`);
 if (!existsSync(join(DIST, "llms-full.txt"))) fail("no llms-full.txt");
 if (!existsSync(join(DIST, "pagefind", "pagefind.js"))) fail("no search index (run pagefind after the build)");
 if (!existsSync(join(DIST, "CNAME"))) fail("no CNAME");

@@ -21,7 +21,7 @@ const kind = (k, ...matches) => matches.map((match) => ({ name: `kind.${k}.scrip
 
 export const scriptLang = {
   name: "script",
-  scopeName: "source.heura-script",
+  scopeName: "source.corantic-script",
   patterns: [
     // who it is: its name, what it goes by, who made it or who it works for, what it's for
     ...kind(

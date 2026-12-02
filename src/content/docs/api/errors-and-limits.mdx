@@ -22,7 +22,7 @@ Errors use OpenAI's shape, so SDKs raise them as they would OpenAI's:
 | --- | --- | --- | --- |
 | 400 | `missing_required_parameter` | `model` or `messages` is missing. | Send both. |
 | 400 | `invalid_value` | A field is the wrong type or out of range, or the last message isn't the user's. | Read `message` and `param`. |
-| 401 | `invalid_api_key` | No key, or not a key Heura Studios knows. | Use the model's current key. |
+| 401 | `invalid_api_key` | No key, or not a key Corantic knows. | Use the model's current key. |
 | 403 | `plan_required` | The model's owner is on a plan without the API. | The owner upgrades on the Plan page. |
 | 404 | `model_not_found` | `model` isn't the id of this key's model. | Send the model's id. |
 | 429 | `rate_limit_exceeded` | Over the requests-a-minute limit. | Wait for `Retry-After`. |

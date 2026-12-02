@@ -1,5 +1,5 @@
 // Code colors from Rosé Pine, the Studio app's palette: Rosé Pine Dawn on the light page, Rosé Pine on the dark one.
-// Rosé Pine's gold and Dawn's rose are left out (no orange in Heura's design), and the light colors are darkened
+// Rosé Pine's gold and Dawn's rose are left out (no orange in Corantic's design), and the light colors are darkened
 // where Dawn's own would fall under 4.5:1 contrast on the code background.
 //   keywords: pine   strings: foam   functions: iris   numbers, constants and types: love   punctuation: subtle
 // script.md (script-lang.mjs) colors each line by its kind instead: see scriptKinds below.
@@ -71,12 +71,12 @@ export const scriptKinds = {
   dark: { identity: main.iris, voice: main.love, rule: main.foam, fact: main.text },
 };
 
-export const heuraLight = theme("heura-rose-pine-dawn", "light", dawn, scriptKinds.light);
-export const heuraDark = theme("heura-rose-pine", "dark", main, scriptKinds.dark);
+export const codeLight = theme("corantic-rose-pine-dawn", "light", dawn, scriptKinds.light);
+export const codeDark = theme("corantic-rose-pine", "dark", main, scriptKinds.dark);
 
 // A fence's meta can name the block: ```python title="train.py"
 export const codeTitle = {
-  name: "heura-code-title",
+  name: "corantic-code-title",
   pre(node) {
     const raw = this.options?.meta?.__raw || "";
     const m = raw.match(/title="([^"]+)"/);

@@ -5,7 +5,7 @@ description: Call a model's live version from your apps through an OpenAI-compat
 
 <Plan />
 
-Every model is served at an **OpenAI-compatible** endpoint the moment it has a live version. If your code already calls OpenAI's Chat Completions API, point the client at Heura Studios and use the model's key: nothing else changes.
+Every model is served at an **OpenAI-compatible** endpoint the moment it has a live version. If your code already calls OpenAI's Chat Completions API, point the client at Corantic and use the model's key: nothing else changes.
 
 | Setting | Value |
 | --- | --- |
@@ -35,7 +35,7 @@ Every model is served at an **OpenAI-compatible** endpoint the moment it has a l
     ```ts
     import OpenAI from "openai";
 
-    const client = new OpenAI({ baseURL: "https://app.heurastudios.com/v1", apiKey: process.env.HEURA_API_KEY });
+    const client = new OpenAI({ baseURL: "https://app.heurastudios.com/v1", apiKey: process.env.CORANTIC_API_KEY });
 
     const reply = await client.chat.completions.create({
       model: "quarry-3f9a1c2b7d",
@@ -47,7 +47,7 @@ Every model is served at an **OpenAI-compatible** endpoint the moment it has a l
   <Tab title="cURL">
     ```bash
     curl https://app.heurastudios.com/v1/chat/completions \
-      -H "Authorization: Bearer $HEURA_API_KEY" \
+      -H "Authorization: Bearer $CORANTIC_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{"model": "quarry-3f9a1c2b7d", "messages": [{"role": "user", "content": "Which customer spent the most this year?"}]}'
     ```
@@ -74,7 +74,7 @@ The endpoint answers with the model's **live version** and everything it's been 
 
 ## Keys
 
-Each model has one key. **New key** in the api tab replaces it: apps using the old key stop working immediately, and the website agent isn't affected. Heura Studios stores only a hash of the key, so copy it when it's shown. Keep it on your server; for browsers, use the [website agent](/ship/website-agent/).
+Each model has one key. **New key** in the api tab replaces it: apps using the old key stop working immediately, and the website agent isn't affected. Corantic stores only a hash of the key, so copy it when it's shown. Keep it on your server; for browsers, use the [website agent](/ship/website-agent/).
 
 ## Limits
 

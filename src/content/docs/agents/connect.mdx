@@ -1,19 +1,19 @@
 ---
 title: Connect an agent
-description: Make an agent key, then add Heura Studios to Claude Code or any MCP client, or call it over plain HTTP.
+description: Make an agent key, then add Corantic to Claude Code or any MCP client, or call it over plain HTTP.
 ---
 
 <Plan />
 
 <Steps>
   <Step title="Make an agent key">
-    In the Studio, open **Settings**, then **Account**, then **Agent mode**. Name the key after the agent that will use it (like `claude-code-laptop`) and create it. Copy the key now: it's shown once, and Heura Studios keeps only its hash.
+    In the Studio, open **Settings**, then **Account**, then **Agent mode**. Name the key after the agent that will use it (like `claude-code-laptop`) and create it. Copy the key now: it's shown once, and Corantic keeps only its hash.
   </Step>
-  <Step title="Add Heura Studios to your agent">
+  <Step title="Add Corantic to your agent">
     <Tabs>
       <Tab title="Claude Code">
         ```bash
-        claude mcp add --transport http heura-studios https://app.heurastudios.com/mcp \
+        claude mcp add --transport http corantic https://app.heurastudios.com/mcp \
           --header "Authorization: Bearer hs_agent_..."
         ```
       </Tab>
@@ -21,7 +21,7 @@ description: Make an agent key, then add Heura Studios to Claude Code or any MCP
         ```json
         {
           "mcpServers": {
-            "heura-studios": {
+            "corantic": {
               "url": "https://app.heurastudios.com/mcp",
               "headers": { "Authorization": "Bearer hs_agent_..." }
             }
@@ -43,7 +43,7 @@ description: Make an agent key, then add Heura Studios to Claude Code or any MCP
     Ask in plain language. The agent reads the Studio's instructions when it connects and starts from your list of models:
 
     ```text title="Prompt"
-    List my Heura Studios models and tell me which one has the lowest held-out accuracy.
+    List my Corantic models and tell me which one has the lowest held-out accuracy.
     ```
 
     ```text title="Prompt"
@@ -66,5 +66,5 @@ The MCP door speaks Streamable HTTP, stateless JSON-RPC, with protocol versions 
 Agents without MCP use the same tools over [plain HTTP](/agents/http/).
 
 <Tip>
-Keep the key in an environment variable (`HEURA_AGENT_KEY`) rather than in a config file you might commit, and make one key per agent and machine so you can revoke one without the others.
+Keep the key in an environment variable (`CORANTIC_AGENT_KEY`) rather than in a config file you might commit, and make one key per agent and machine so you can revoke one without the others.
 </Tip>

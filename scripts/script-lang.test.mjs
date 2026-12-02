@@ -3,7 +3,7 @@
 // Run by `npm run check`; exits 1 on any line marked differently.
 import { createHighlighter } from "shiki";
 import { scriptLang } from "../src/lib/script-lang.mjs";
-import { heuraLight } from "../src/lib/shiki-themes.mjs";
+import { codeLight } from "../src/lib/shiki-themes.mjs";
 
 const STUDIO = [
   ["Your name is Quarry.", "identity"], ["Your name is Ledger.", "identity"], ["You're called Pip.", "identity"],
@@ -45,9 +45,9 @@ const SCRIPTS = [
   ["- Never guess.\n1. Your name is Quarry.\n* Our fiscal year starts in February.", ["rule", "identity", "fact"]],
 ];
 
-const highlighter = await createHighlighter({ langs: [scriptLang], themes: [heuraLight] });
+const highlighter = await createHighlighter({ langs: [scriptLang], themes: [codeLight] });
 const kindsOf = (code) =>
-  highlighter.codeToTokensBase(code, { lang: "script", theme: heuraLight.name, includeExplanation: true }).map((line) => {
+  highlighter.codeToTokensBase(code, { lang: "script", theme: codeLight.name, includeExplanation: true }).map((line) => {
     const scopes = line.flatMap((t) => t.explanation.flatMap((e) => e.scopes.map((s) => s.scopeName)));
     const found = [...new Set(scopes.map((s) => s.match(/^kind\.(\w+)\.script$/)?.[1]).filter(Boolean))];
     return found.length === 1 ? found[0] : `[${found.join(", ") || "none"}]`;

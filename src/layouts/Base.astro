@@ -14,7 +14,7 @@ interface Props {
 }
 const { title, description, activeTab, withMenu = false, markdown, home = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.docs).href;
-const fullTitle = home ? "Heura Studios Docs" : `${title} | Heura Studios Docs`;
+const fullTitle = home ? "Corantic Docs" : `${title} | Corantic Docs`;
 ---
 <!doctype html>
 <html lang="en">
@@ -43,7 +43,7 @@ const fullTitle = home ? "Heura Studios Docs" : `${title} | Heura Studios Docs`;
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="This page as Markdown" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Heura Studios Docs" />
+    <meta property="og:site_name" content="Corantic Docs" />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

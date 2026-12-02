@@ -1,7 +1,7 @@
-# Heura Studios Docs
+# Corantic Docs
 
-The documentation at **[docs.heurastudios.com](https://docs.heurastudios.com)**: guides, the Agent mode reference and the
-API reference for Heura Studios. Built with [Astro](https://astro.build) and searched with
+The documentation at **[docs.corantic.com](https://docs.corantic.com)**: guides, the Agent mode reference and the
+API reference for Corantic. Built with [Astro](https://astro.build) and searched with
 [Pagefind](https://pagefind.app); published to GitHub Pages on every push to `main`.
 
 ## Run it
@@ -16,7 +16,7 @@ npm run preview    # serve the last build
 ## Write a page
 
 Pages are MDX files in `src/content/docs/`. The file's path is the page's address:
-`src/content/docs/build/evals.mdx` is `docs.heurastudios.com/build/evals/`.
+`src/content/docs/build/evals.mdx` is `docs.corantic.com/build/evals/`.
 
 ```mdx
 ---
@@ -58,7 +58,9 @@ editor marks it (`src/lib/script-lang.mjs`; `npm run check` tests it against the
 The shots are real Studio pages. `scripts/screens/capture.py` runs the app (a checkout of `heurastudios-app`, its
 `live` branch) on 127.0.0.1 with the stand-ins its own browser tests use (a trainer that takes seconds, answers from
 `scripts/screens/quarry.py` instead of a model), builds Fernbrook's demo notebooks (Quarry, Ledger, Scout), and takes
-every shot in light and dark at twice its size:
+every shot in light and dark at twice its size. The app still calls itself Heura Studios, so each shot shows it as
+Corantic: the bar's logo is the Shear mark and the wordmark, and "Heura Studios" in the page's text reads "Corantic"
+(`REBRAND` in capture.py; nothing else is changed):
 
 ```sh
 python3 scripts/screens/capture.py --app ../heurastudios-app                   # every shot
@@ -77,10 +79,14 @@ themes or alt text.
 - No emoji, anywhere.
 - No "Try it" labels.
 - No prices: plans are named, prices live in the Studio under Settings, Plan.
-- The company is Heura Studios.
+- The company is Corantic (written "Corantic" in text; the logo's wordmark is lowercase). No "Heura Studios": the
+  models keep their Heura names (Heura Arche, Asteria, Aniketos), and the Studio's address stays app.heurastudios.com.
 - Every internal link and `#anchor` resolves; every page has a title and description; llms.txt lists every page.
 
-The look is heurastudios.com's: black and white, Roboto Mono, no backgrounds.
+The look is corantic.com's: black and white, Roboto Mono Light (Medium for emphasis), no backgrounds. The logo is
+Shear (`src/components/Logo.astro`, the Corantic logo kit's six-line cut) with the wordmark "corantic" in Roboto Mono
+Light; the favicons and the link-preview image (`public/`) are drawn from the same kit (`scripts/brand/`: the kit's
+SVGs, and `make-icons.py`, which redraws them all).
 
 ## For agents
 
@@ -90,8 +96,12 @@ Every page is also served as Markdown at its address plus `.md` (`/build/evals.m
 ## Deploy
 
 `.github/workflows/deploy.yml` builds, checks and publishes `main` to GitHub Pages. The custom domain
-`docs.heurastudios.com` is set in the repository's Pages settings, with a DNS record at the domain's registrar:
+`docs.corantic.com` is set in the repository's Pages settings, with a DNS record at the domain's registrar:
 
 | Type | Host | Value |
 | --- | --- | --- |
 | CNAME | `docs` | `pooo000.github.io` |
+
+That record is in corantic.com's DNS at Squarespace Domains. The old address, docs.heurastudios.com, forwards every
+path here with a 301: a Cloudflare redirect rule in the heurastudios.com zone (its `docs` record proxied), as
+heurastudios.com forwards to corantic.com.

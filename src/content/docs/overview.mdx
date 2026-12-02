@@ -1,10 +1,10 @@
 ---
-title: Introduction to Heura Studios
+title: Introduction to Corantic
 sidebarTitle: Overview
 description: Post-training infrastructure for building, evaluating and shipping your own models and agents, without a machine-learning team.
 ---
 
-Heura Studios is infrastructure for post-training. You start from an open base model and turn it into one that does your job: you write who it is, give it examples of the right answers, define the tests it has to pass, and train it. What you walk away with is yours: a production endpoint, an agent on your website, or the trained LoRA adapter itself, to run on your own infrastructure.
+Corantic is infrastructure for post-training. You start from an open base model and turn it into one that does your job: you write who it is, give it examples of the right answers, define the tests it has to pass, and train it. What you walk away with is yours: a production endpoint, an agent on your website, or the trained LoRA adapter itself, to run on your own infrastructure.
 
 Every model lives in a **notebook**: a script editor, its data, its tests and its runs in one place, the way a Kaggle notebook holds a competition entry. Nothing about the workflow assumes a machine-learning background. The infrastructure underneath (data preparation, LoRA training, evaluation, versioning, serving) is the Studio's job.
 
@@ -22,12 +22,12 @@ Every model lives in a **notebook**: a script editor, its data, its tests and it
 - **Agent mode.** Coding agents like Claude Code operate the Studio over MCP or plain HTTP, under the same rules as the pages.
 
 <Note>
-Heura Studios hosts the Studio, training and serving. A model you download runs wherever you put it: your servers, your laptop, a robot.
+Corantic hosts the Studio, training and serving. A model you download runs wherever you put it: your servers, your laptop, a robot.
 </Note>
 
 ## What teams build
 
-Heura Studios is general-purpose post-training infrastructure, not a chatbot builder. Teams train models for one job and own the result:
+Corantic is general-purpose post-training infrastructure, not a chatbot builder. Teams train models for one job and own the result:
 
 - a SQL writer that turns plain-English questions into queries against their own schema;
 - an analyst that answers questions about a data set with exact numbers and says where each number came from;
@@ -39,7 +39,7 @@ Heura Studios is general-purpose post-training infrastructure, not a chatbot bui
 
 <Cards>
   <Card title="Quickstart" href="/quickstart/" icon="play">Train a model from a blank notebook to a downloaded adapter.</Card>
-  <Card title="How Heura Studios works" href="/how-it-works/" icon="layers">The architecture: where data goes, how runs train, how versions ship.</Card>
+  <Card title="How Corantic works" href="/how-it-works/" icon="layers">The architecture: where data goes, how runs train, how versions ship.</Card>
   <Card title="Write the script" href="/build/script/" icon="file">Define who the model is in plain language, line by line.</Card>
   <Card title="Agent mode" href="/agents/overview/" icon="bot">Let Claude Code build, evaluate and train models for you.</Card>
 </Cards>

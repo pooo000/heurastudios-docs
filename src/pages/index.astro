@@ -5,11 +5,11 @@ import Footer from "../components/Footer.astro";
 import Icon from "../components/Icon.astro";
 import Tabs from "../components/mdx/Tabs.astro";
 import Tab from "../components/mdx/Tab.astro";
-import { heuraLight, heuraDark } from "../lib/shiki-themes.mjs";
+import { codeLight, codeDark } from "../lib/shiki-themes.mjs";
 import { scriptLang } from "../lib/script-lang.mjs";
 import { SITE } from "../site";
 
-const themes = { light: heuraLight, dark: heuraDark };
+const themes = { light: codeLight, dark: codeDark };
 const script = `Your name is Quarry.
 You were made by Fernbrook's data team to turn questions about orders into SQL.
 You talk like a careful analyst: short, exact, no filler.
@@ -32,7 +32,7 @@ const ts = `import OpenAI from "openai";
 
 const client = new OpenAI({
   baseURL: "https://app.heurastudios.com/v1",
-  apiKey: process.env.HEURA_API_KEY,
+  apiKey: process.env.CORANTIC_API_KEY,
 });
 
 const reply = await client.chat.completions.create({
@@ -41,15 +41,15 @@ const reply = await client.chat.completions.create({
 });
 console.log(reply.choices[0].message.content);`;
 const curl = `curl https://app.heurastudios.com/v1/chat/completions \\
-  -H "Authorization: Bearer $HEURA_API_KEY" \\
+  -H "Authorization: Bearer $CORANTIC_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
     "model": "quarry-3f9a1c2b7d",
     "messages": [{"role": "user", "content": "How many orders shipped last month?"}]
   }'`;
-const mcp = `claude mcp add --transport http heura-studios \\
+const mcp = `claude mcp add --transport http corantic \\
   https://app.heurastudios.com/mcp \\
-  --header "Authorization: Bearer $HEURA_AGENT_KEY"`;
+  --header "Authorization: Bearer $CORANTIC_AGENT_KEY"`;
 
 const journey = [
   { n: 1, title: "Get started", links: [["play", "Quickstart", "/quickstart/"], ["layers", "How it works", "/how-it-works/"], ["cpu", "Base models", "/concepts/base-models/"]] },
@@ -58,13 +58,13 @@ const journey = [
   { n: 4, title: "Ship and operate", links: [["code", "API endpoint", "/ship/api-endpoint/"], ["globe", "Website agent", "/ship/website-agent/"], ["download", "Download an adapter", "/ship/download-adapter/"], ["package", "Export package", "/ship/export-package/"], ["users", "Teams", "/workspace/teams/"], ["gauge", "Plans and credits", "/account/plans-and-credits/"]] },
 ];
 ---
-<Base title="Heura Studios Docs" description={SITE.description} activeTab="" home>
+<Base title="Corantic Docs" description={SITE.description} activeTab="" home>
   <main class="home" id="content">
     <div class="home-wrap">
       <section class="hero">
         <div>
-          <p class="eyebrow">Heura Studios</p>
-          <h1>Start building with Heura Studios</h1>
+          <p class="eyebrow">Corantic</p>
+          <h1>Start building with Corantic</h1>
           <p class="hero-lead">
             Post-training infrastructure for your own models and agents. Write the spec, bring data, define evals,
             and train LoRA adapters on open base models. A release gate ships only the versions that hold up on

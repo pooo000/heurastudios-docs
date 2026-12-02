@@ -3,8 +3,7 @@ with their sizes in src/data/screens.json (the <Screenshot> component reads them
 
 The Studio is the real app (a checkout of heurastudios-app, its `live` branch), run here on 127.0.0.1 with the stand-ins
 its own browser tests use (local_studio.py), and Fernbrook's demo notebooks built in it first (seed.py). Nothing touches
-production or a real account. Needs Python 3.11+, Playwright with Chromium, Pillow, and the docs' node_modules (npm
-install: the wordmark's font). The app still calls itself Heura Studios, so each shot shows it as Corantic (rebrand()).
+production or a real account. Needs Python 3.11+, Playwright with Chromium, and Pillow.
 
     python3 scripts/screens/capture.py --app ../heurastudios-app                     # every shot, a fresh Studio
     python3 scripts/screens/capture.py --app ../heurastudios-app --only chat,api     # some shots
@@ -66,45 +65,6 @@ TIDY = """(local) => {   // the throwaway Studio's address reads as the Studio's
   for (const f of document.querySelectorAll('input, textarea')) if (f.value.includes('127.0.0.1')) f.value = swap(f.value);
   if (document.activeElement && !document.activeElement.matches('[role=combobox], .se-input, textarea')) document.activeElement.blur();
 }""" % (json.dumps(PUBLIC), json.dumps(PUBLIC.replace("https://", "")))
-
-
-def rebrand_css():
-    """the app still calls itself Heura Studios: in the shots its bar carries Corantic's logo instead (the logo kit's
-    six-line Shear mark, in the bar's ink, and the wordmark "corantic" in Roboto Mono Light, as on the Corantic
-    redesign's recordings)"""
-    import base64
-    from urllib.parse import quote
-    mark = (ROOT / "scripts" / "brand" / "mark-six.svg").read_text().strip()
-    font = ROOT / "node_modules" / "@fontsource" / "roboto-mono" / "files" / "roboto-mono-latin-300-normal.woff2"
-    if not font.exists():
-        raise SystemExit("npm install first: the wordmark's font (Roboto Mono Light) comes from node_modules")
-    woff2 = base64.b64encode(font.read_bytes()).decode()
-    return (
-        '@font-face { font-family: "Corantic Wordmark"; font-weight: 300; font-style: normal;'
-        f' src: url(data:font/woff2;base64,{woff2}) format("woff2"); }}\n'
-        f'.logo-mark {{ --mark: url("data:image/svg+xml,{quote(mark)}"); aspect-ratio: 1 / 1 !important; }}\n'
-        '.topbar .logo-mark { width: 22px !important; }\n'
-        '.topbar .logo { gap: 8px; }\n'
-        '.logo-word { font-family: "Corantic Wordmark", "Roboto Mono", monospace !important; font-weight: 300 !important;'
-        ' font-size: 16px !important; letter-spacing: -0.02em !important; }\n'
-    )
-
-
-REBRAND = """() => {   // "Heura Studios" in the page's text reads as Corantic (the models keep their Heura names)
-  const swap = (s) => s.replace(/Heura Studios'(?=\\s)/g, "Corantic's").replace(/Heura Studios/g, 'Corantic')
-    .replace(/\\bheura-studios\\b/g, 'corantic');
-  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let n = walk.nextNode(); n; n = walk.nextNode()) if (/Heura Studios|heura-studios/.test(n.nodeValue)) n.nodeValue = swap(n.nodeValue);
-  for (const f of document.querySelectorAll('input, textarea')) if (/Heura Studios|heura-studios/.test(f.value)) f.value = swap(f.value);
-  for (const w of document.querySelectorAll('.logo-word')) w.textContent = 'corantic';
-  return document.fonts.ready.then(() => true);
-}"""
-
-
-def rebrand(page):
-    page.add_style_tag(content=rebrand_css())
-    page.evaluate(REBRAND)
-    page.wait_for_timeout(150)
 
 
 def save(png, name, theme, out, sizes):
@@ -197,8 +157,7 @@ RUNNING = {   # taken while Quarry's v1 trains, held part way (so only when the 
 def fresh_page(browser, url, cookie, theme):
     """a page in a context of its own: the notebook keeps its open tabs in the browser, so one shot's tabs never
     show up in the next"""
-    ctx = browser.new_context(color_scheme=theme, viewport=VIEW, device_scale_factor=2,
-                              bypass_csp=True)   # (the wordmark's font comes in as data, which the app's CSP refuses)
+    ctx = browser.new_context(color_scheme=theme, viewport=VIEW, device_scale_factor=2)
     name, value = cookie.split("=", 1)
     ctx.add_cookies([{"name": name, "value": value, "url": url}])
     return ctx.new_page()
@@ -214,7 +173,6 @@ def shoot(browser, url, cookie, ids, shots, out, sizes, theme):
         page.wait_for_timeout(900)   # (fonts, the live channel's first word, panels sliding in)
         if before:
             before(page, ids)
-        rebrand(page)
         page.evaluate(TIDY, url)
         png = page.screenshot(clip=frame_of(page, frame), animations="disabled")
         save(png, name, theme, out, sizes)
@@ -282,7 +240,6 @@ def main():
             if only is None or "new-notebook" in only:   # New notebook with Quarry's script typed (not saved)
                 page = fresh_page(browser, url, cookie, theme)
                 seed.write_new_notebook(page, url, quarry.SCRIPT)
-                rebrand(page)
                 save(page.screenshot(animations="disabled"), "new-notebook", theme, out, sizes)
                 page.context.close()
             shoot(browser, url, cookie, ids, want(SHOTS), out, sizes, theme)

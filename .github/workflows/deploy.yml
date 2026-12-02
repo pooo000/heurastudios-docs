@@ -1,4 +1,4 @@
-# Builds the docs, runs every check, and publishes to GitHub Pages (docs.corantic.com) on each push to main.
+# Builds the docs, runs every check, and publishes to GitHub Pages (docs.heurastudios.com) on each push to main.
 # Pull requests build and check without publishing.
 name: Docs
 

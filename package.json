@@ -1,8 +1,8 @@
 {
-  "name": "corantic-docs",
+  "name": "heurastudios-docs",
   "version": "1.0.0",
   "private": true,
-  "description": "Corantic documentation, served at docs.corantic.com",
+  "description": "Heura Studios documentation, served at docs.heurastudios.com",
   "type": "module",
   "scripts": {
     "dev": "astro dev",

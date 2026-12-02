@@ -1,18 +1,18 @@
 ---
-title: How Corantic works
+title: How Heura Studios works
 sidebarTitle: How it works
 description: The architecture behind a notebook, a training run, a version and an answer.
 ---
 
-Corantic has three layers. The **Studio** is where you define a model: its script, data, tests and settings. The **trainer** turns that definition into versions: LoRA adapters trained on a base model. **Serving** answers with whichever version is live, over the API, on your website and in chat. Downloads take a version off the platform entirely.
+Heura Studios has three layers. The **Studio** is where you define a model: its script, data, tests and settings. The **trainer** turns that definition into versions: LoRA adapters trained on a base model. **Serving** answers with whichever version is live, over the API, on your website and in chat. Downloads take a version off the platform entirely.
 
 <Architecture caption="Builders reach the Studio through the browser or Agent mode. Runs make versions; the release gate decides which one Serving answers with." />
 
 ## What a model is
 
-A model in Corantic is three things put together at answer time:
+A model in Heura Studios is three things put together at answer time:
 
-1. **A base model.** Heura Arche by default, a 2B-parameter model post-trained by Corantic to learn quickly from few examples. Imported open models and outside engines are options on paid plans. See [Base models](/concepts/base-models/).
+1. **A base model.** Heura Arche by default, a 2B-parameter model post-trained by Heura Studios to learn quickly from few examples. Imported open models and outside engines are options on paid plans. See [Base models](/concepts/base-models/).
 2. **Its context.** The script compiles into who the model is, its voice, its rules and its facts. Files, examples and fixes are matched to each question. All of it is read on every answer, so changes take effect immediately.
 3. **Its live version.** A LoRA adapter, a small set of weights trained on top of the base, holding what training runs built in. Version 0 is the base itself, before any training.
 
@@ -30,11 +30,11 @@ A run is one press of **Train** (or one the Studio starts by itself). It answers
 
 The [release gate](/concepts/versions-and-the-release-gate/) compares the new version with the live one, prompt by prompt, on held-out tests: questions no example asks. Fixed means it failed before and passes now; broke means the other way round. The new version goes live unless it broke more than it fixed. When it goes live, it answers everywhere at once.
 
-<ShipOptions caption="A live version ships four ways: two hosted by Corantic, two on your own infrastructure." />
+<ShipOptions caption="A live version ships four ways: two hosted by Heura Studios, two on your own infrastructure." />
 
 ## Where it runs
 
-- **Hosting.** The Studio, training and serving run on Corantic's own servers in Canada. Heura Arche runs there too, so nothing is sent to an outside AI company unless you connect one.
+- **Hosting.** The Studio, training and serving run on Heura Studios' own servers in Canada. Heura Arche runs there too, so nothing is sent to an outside AI company unless you connect one.
 - **Training capacity.** One training runs at a time across the server. Runs wait in line, and between rounds a long run gives its slot to the next one in line, so short runs aren't stuck behind long ones. Any run is stopped after 8 hours.
 - **Downloads.** An adapter or a runtime package holds only that one model, and runs entirely on your hardware.
 

@@ -20,7 +20,7 @@ export const DIAGRAMS: Record<string, string> = {
   AgentMode:
     "Agent mode: your agent (Claude Code, Cursor or any MCP client) sends its key to either door, POST /mcp (MCP over Streamable HTTP) or /agent (plain HTTP). Both run the Studio's own routes as your account: it can read models, add data and evals, chat, run tests, train, release and serve; it cannot touch billing, the password, keys, teammates or connections.",
   ApiSequence:
-    "An API call: your app posts to /v1/chat/completions with the model's key; Corantic checks the key, plan, limits and credits, sends the question with the model's script, rules and matched context to the live version, and returns the answer in OpenAI's format, streamed or whole.",
+    "An API call: your app posts to /v1/chat/completions with the model's key; Heura Studios checks the key, plan, limits and credits, sends the question with the model's script, rules and matched context to the live version, and returns the answer in OpenAI's format, streamed or whole.",
   ShipOptions:
-    "Four ways to ship a live version: hosted by Corantic as an OpenAI-compatible API endpoint or a website agent, or on your own infrastructure as a LoRA adapter (transformers and peft) or a runtime package for Mac, Windows and Linux.",
+    "Four ways to ship a live version: hosted by Heura Studios as an OpenAI-compatible API endpoint or a website agent, or on your own infrastructure as a LoRA adapter (transformers and peft) or a runtime package for Mac, Windows and Linux.",
 };

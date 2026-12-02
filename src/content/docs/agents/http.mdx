@@ -18,7 +18,7 @@ All under `https://app.heurastudios.com`.
 
 ```bash
 curl https://app.heurastudios.com/agent/heura_write \
-  -H "Authorization: Bearer $CORANTIC_AGENT_KEY" \
+  -H "Authorization: Bearer $HEURA_AGENT_KEY" \
   -H "Content-Type: application/json" \
   -d '{"do": "add_eval", "model": "quarry-3f9a1c2b7d", "q": "What was revenue in March?", "must": ["shipped_at"], "must_not": ["created_at"]}'
 ```
@@ -31,7 +31,7 @@ An agent with a shell can send a document straight from disk, so its bytes never
 
 ```bash
 curl https://app.heurastudios.com/agent/upload/quarry-3f9a1c2b7d \
-  -H "Authorization: Bearer $CORANTIC_AGENT_KEY" \
+  -H "Authorization: Bearer $HEURA_AGENT_KEY" \
   -H "X-Filename: schema.md" \
   --data-binary @schema.md
 ```
@@ -44,7 +44,7 @@ The same limits apply as in the Studio: PDF, Word, text, Markdown, CSV and HTML,
 
 ```bash
 curl -OJ https://app.heurastudios.com/agent/download/<file> \
-  -H "Authorization: Bearer $CORANTIC_AGENT_KEY"
+  -H "Authorization: Bearer $HEURA_AGENT_KEY"
 ```
 
 ## Responses

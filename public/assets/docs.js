@@ -1,4 +1,4 @@
-// docs.corantic.com in the browser: appearance, menus, the phone drawer, search (Pagefind), code frames and
+// docs.heurastudios.com in the browser: appearance, menus, the phone drawer, search (Pagefind), code frames and
 // tabs, Copy page, heading links and On this page. Plain script, no build step; the page works without it.
 (function () {
   "use strict";
@@ -245,7 +245,7 @@
     }).then(function (pages) {
       var list = [];
       pages.forEach(function (p) {
-        var title = (p.meta && p.meta.title || "").replace(/ \| Corantic Docs$/, "");
+        var title = (p.meta && p.meta.title || "").replace(/ \| Heura Studios Docs$/, "");
         var subs = (p.sub_results || []).filter(function (s) { return s.url !== p.url && s.title && s.title !== title; });
         list.push({ url: p.url, title: title, crumb: (p.meta && p.meta.section) || crumbOf(p.url), excerpt: p.excerpt });
         subs.slice(0, 2).forEach(function (s) { list.push({ url: s.url, title: s.title, crumb: title, excerpt: s.excerpt }); });

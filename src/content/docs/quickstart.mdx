@@ -86,7 +86,7 @@ The model's **api** tab has its key and model id. Any OpenAI client works:
   <Tab title="cURL">
     ```bash
     curl https://app.heurastudios.com/v1/chat/completions \
-      -H "Authorization: Bearer $CORANTIC_API_KEY" \
+      -H "Authorization: Bearer $HEURA_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{"model": "quarry-3f9a1c2b7d", "messages": [{"role": "user", "content": "How many orders shipped last month?"}]}'
     ```
